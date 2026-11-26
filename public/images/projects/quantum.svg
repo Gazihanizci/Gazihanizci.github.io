@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#080B14"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="wave" x1="0" y1="0" x2="800" y2="0">
+      <stop offset="0%" stop-color="#00E5FF"/>
+      <stop offset="50%" stop-color="#8B5CF6"/>
+      <stop offset="100%" stop-color="#00E5FF"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <!-- Power Consumption Side-Channel Waveforms -->
+  <path d="M40 280 L110 280 L130 220 L148 320 L170 175 L190 305 L215 250 L240 280 L320 280 L345 140 L370 340 L395 190 L420 295 L445 260 L510 260 L535 160 L560 325 L585 210 L610 280 L760 280" stroke="url(#wave)" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M40 315 L140 315 L160 275 L180 345 L205 265 L230 315 L360 315 L385 235 L410 350 L435 280 L460 315 L600 315 L625 260 L650 335 L680 315 L760 315" stroke="#8B5CF6" stroke-opacity="0.45" stroke-width="1.5"/>
+  <!-- Quantum Lattice Polyhedron -->
+  <polygon points="400,55 475,100 475,180 400,225 325,180 325,100" fill="#00E5FF" fill-opacity="0.06" stroke="#00E5FF" stroke-width="2"/>
+  <path d="M400 55 V225 M325 100 L475 180 M475 100 L325 180" stroke="#8B5CF6" stroke-width="1.5" stroke-opacity="0.7"/>
+  <circle cx="400" cy="140" r="8" fill="#00E5FF"/>
+  <circle cx="400" cy="55" r="4" fill="#00E5FF"/>
+  <circle cx="475" cy="100" r="4" fill="#8B5CF6"/>
+  <circle cx="325" cy="100" r="4" fill="#8B5CF6"/>
+  <circle cx="475" cy="180" r="4" fill="#00E5FF"/>
+  <circle cx="325" cy="180" r="4" fill="#00E5FF"/>
+  <circle cx="400" cy="225" r="4" fill="#8B5CF6"/>
+</svg>

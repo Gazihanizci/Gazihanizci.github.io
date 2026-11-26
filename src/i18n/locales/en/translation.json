@@ -1,0 +1,256 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "projects": "Projects",
+    "skills": "Skills",
+    "experience": "Journey",
+    "research": "Research",
+    "community": "Community",
+    "contact": "Contact"
+  },
+  "hero": {
+    "badge": "COMPUTER ENGINEER",
+    "firstName": "GAZİHAN",
+    "lastName": "İZCİ",
+    "title": "Computer Engineer",
+    "subtitle": "Software & Security Architect",
+    "description": "Engineering high-impact, resilient software systems, intelligent applications, and next-generation digital experiences from backend architecture to post-quantum security.",
+    "github": "GitHub",
+    "linkedin": "LinkedIn",
+    "downloadCV": "Download CV",
+    "scrollDown": "Scroll to explore",
+    "terminal": {
+      "whoami": "$ whoami",
+      "whoamiResult1": "Gazihan Izci",
+      "whoamiResult2": "Computer Engineer",
+      "focus": "$ focus",
+      "focusItems": [
+        "Backend Engineering",
+        "Full Stack Development",
+        "Mobile Applications",
+        "Cyber Security & Malware"
+      ]
+    }
+  },
+  "about": {
+    "sectionTag": "ABOUT",
+    "title": "ABOUT THE ENGINEER",
+    "roleBadge": "Computer Engineer",
+    "p1": "I am a Computer Engineer driven by deep system architecture, high-performance backend engineering, and building ambitious digital products that solve real-world problems at scale.",
+    "p2": "Across enterprise-grade workflow engines, fintech mobile platforms, malware analysis teams, and TÜBİTAK-backed deep learning & post-quantum cryptography research, I bridge rigorous engineering with bold innovation.",
+    "p3": "I thrive on turning complex technical challenges into clean, battle-tested, and remarkably scalable software solutions.",
+    "highlights": {
+      "backend": "Backend Systems",
+      "backendDesc": "Architecting high-throughput APIs, microservices, and rock-solid server-side foundations",
+      "fullstack": "Full Stack Development",
+      "fullstackDesc": "Delivering seamless, responsive end-to-end web platforms with modern engineering",
+      "mobile": "Mobile Development",
+      "mobileDesc": "Crafting fluid, secure cross-platform mobile applications with native-grade feel",
+      "security": "Cyber Security",
+      "securityDesc": "Malware analysis, side-channel security research, and proactive defense engineering",
+      "ml": "Machine Learning",
+      "mlDesc": "Building data-driven pipelines and deep learning models for complex pattern recognition",
+      "research": "Research & Innovation",
+      "researchDesc": "Pushing boundaries in post-quantum cryptography and academic R&D projects"
+    }
+  },
+  "projects": {
+    "sectionTag": "WORK",
+    "title": "FEATURED PROJECTS",
+    "viewDetails": "View Details",
+    "viewGithub": "GitHub",
+    "technologies": "Technologies",
+    "features": "Key Features",
+    "category": "Category",
+    "close": "Close",
+    "overview": "Overview",
+    "role": "My Role",
+    "challenges": "Challenges & Solutions",
+    "development": "Development Process",
+    "githubRepo": "GitHub Repository",
+    "liveDemo": "Live Demo",
+    "comingSoon": "Link coming soon",
+    "items": {
+      "fintech": {
+        "title": "FinTech Mobile Application",
+        "category": "Mobile / Backend",
+        "description": "A powerful, security-first fintech mobile platform engineered with real-time investment tracking, precision profit/loss analytics, and JWT-hardened REST API architecture.",
+        "features": [
+          "Real-time investment tracking",
+          "Precision profit and loss calculation",
+          "JWT-secured user authentication",
+          "Scalable REST API architecture"
+        ]
+      },
+      "workflow": {
+        "title": "Workflow Engine System",
+        "category": "Full Stack / Enterprise",
+        "description": "An enterprise-grade orchestration and workflow engine powering multi-step approvals, parallel execution paths, dynamic forms, SLA enforcement, and live process monitoring.",
+        "features": [
+          "Multi-step approval processes",
+          "Parallel workflow execution",
+          "Role-based authorization",
+          "Automated task assignment",
+          "SLA tracking & alerts",
+          "Dynamic form builder",
+          "Real-time process monitoring"
+        ]
+      },
+      "cybersecurity": {
+        "title": "Cyber Security Awareness Application",
+        "category": "Mobile / Security",
+        "description": "An engaging cross-platform mobile application built to elevate cybersecurity literacy through interactive challenges, gamified tasks, and real-time progress tracking.",
+        "features": [
+          "Interactive security awareness quizzes",
+          "Hands-on security tasks",
+          "User progress & mastery tracking"
+        ]
+      },
+      "quantum": {
+        "title": "Quantum Cryptography & Side-Channel Analysis",
+        "category": "Research / Security",
+        "description": "Cutting-edge cryptographic security research evaluating post-quantum CRYSTALS-Kyber implementations via power consumption simulation and 1D-CNN side-channel attacks.",
+        "features": [
+          "Post-quantum security analysis",
+          "Power consumption trace simulation",
+          "Deep learning side-channel analysis (1D-CNN)",
+          "CRYSTALS-Kyber vulnerability research"
+        ]
+      },
+      "procurement": {
+        "title": "AI-Powered Procurement Management System",
+        "category": "Hackathon / Full Stack",
+        "description": "A high-velocity hackathon solution reimagining enterprise procurement with AI-assisted supplier evaluation, offer comparison, and end-to-end order tracking.",
+        "features": [
+          "Intelligent supplier management",
+          "Offer comparison & management",
+          "End-to-end order tracking",
+          "Company evaluation interfaces"
+        ],
+        "note": "Hackathon Project"
+      },
+      "tfdb": {
+        "title": "Animal TFDB Dataset Preparation",
+        "category": "Research / Data Science",
+        "description": "Automated biological data harvesting, cleansing, and transformation pipeline engineered to power deep learning models under a TÜBİTAK 1002 research initiative.",
+        "features": [
+          "Automated biological data collection",
+          "High-precision data cleaning",
+          "Structured data transformation",
+          "Deep learning-ready dataset curation"
+        ],
+        "note": "TÜBİTAK 1002 Research Project"
+      }
+    }
+  },
+  "skills": {
+    "sectionTag": "SKILLS",
+    "title": "TECHNICAL ARSENAL",
+    "categories": {
+      "backend": "Backend",
+      "frontend": "Frontend",
+      "mobile": "Mobile",
+      "languages": "Programming Languages",
+      "database": "Database",
+      "tools": "Tools & DevOps",
+      "research": "Research Areas"
+    }
+  },
+  "experience": {
+    "sectionTag": "JOURNEY",
+    "title": "MY JOURNEY",
+    "education": "Education",
+    "work": "Experience",
+    "items": {
+      "university": {
+        "period": "2022 — 2026",
+        "title": "Computer Engineering",
+        "org": "Kastamonu University",
+        "description": "Bachelor's degree in Computer Engineering with focus on software architecture, systems, and cybersecurity research.",
+        "type": "education"
+      },
+      "sanko": {
+        "period": "2024",
+        "title": "IT Internship",
+        "org": "SANKO Holding",
+        "description": "Enterprise network systems, hardware infrastructure, and mission-critical IT operations.",
+        "type": "work"
+      },
+      "zayotem": {
+        "period": "ACTIVE TEAM",
+        "title": "Malware Analysis Team Member",
+        "org": "Zayotem",
+        "description": "Active member of the Malware Analysis Team — threat analysis, malicious software behavior investigation, and defensive security.",
+        "type": "work"
+      },
+      "btk": {
+        "period": "2026",
+        "title": "Full Stack Developer Internship",
+        "org": "Information and Communication Technologies Authority (BTK)",
+        "department": "Information Systems Department",
+        "description": "Developing full stack enterprise web solutions within the Information Systems Department.",
+        "type": "work"
+      }
+    }
+  },
+  "research": {
+    "sectionTag": "RESEARCH",
+    "title": "RESEARCH & SECURITY",
+    "areas": {
+      "quantum": "Quantum Cryptography",
+      "kyber": "CRYSTALS-Kyber",
+      "pqc": "Post-Quantum Cryptography",
+      "sca": "Side-Channel Analysis",
+      "power": "Power Consumption Simulation",
+      "cnn": "1D-CNN",
+      "python": "Python-Based Data Analysis"
+    }
+  },
+  "community": {
+    "sectionTag": "COMMUNITY",
+    "title": "COMMUNITY & LEADERSHIP",
+    "items": {
+      "gdg": {
+        "title": "GDG On Campus Kastamonu",
+        "role": "Founding Team — Organization Department"
+      },
+      "sibervatan": {
+        "title": "Siber Vatan 2025 Bootcamp",
+        "role": "Cyber Security Bootcamp Participant"
+      },
+      "cybersec": {
+        "title": "Kastamonu University Cyber Security Community",
+        "role": "Management Team"
+      },
+      "zayotem": {
+        "title": "Zayotem",
+        "role": "Malware Analysis Team Member"
+      }
+    },
+    "certificates": "Certificates",
+    "certs": {
+      "cisco": "Cisco Networking Academy",
+      "sibervatan": "Siber Vatan 2025 Bootcamp",
+      "hackviser": "Hackviser CAPT",
+      "hackviser_ccf": "HACKVISER Certified Cybersecurity Foundations"
+    }
+  },
+  "contact": {
+    "sectionTag": "CONTACT",
+    "title1": "START WITH ME,",
+    "title2": "LET'S GO ALL THE WAY",
+    "title3": "TO THE TOP.",
+    "subtitle": "Not just ideas — I build systems engineered to win.",
+    "description": "From the first line of code to full-scale impact, let's see it through together.",
+    "email": "Email",
+    "github": "GitHub",
+    "linkedin": "LinkedIn",
+    "downloadCV": "Download CV"
+  },
+  "footer": {
+    "designed": "Designed & Engineered by Gazihan İzci",
+    "nexus": "Gazihan İzci — Computer Engineer",
+    "rights": "All rights reserved."
+  }
+}

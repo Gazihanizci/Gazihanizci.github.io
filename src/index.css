@@ -1,0 +1,173 @@
+@import "tailwindcss";
+
+@theme {
+  --color-void-black: var(--bg-primary);
+  --color-deep-navy: var(--bg-secondary);
+  --color-electric-cyan: var(--accent-cyan);
+  --color-neon-violet: var(--accent-violet);
+  --color-soft-white: var(--text-primary);
+  --color-muted-gray: var(--text-secondary);
+  --font-heading: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+:root {
+  --bg-primary: #080B14;
+  --bg-secondary: #111827;
+  --accent-cyan: #00E5FF;
+  --accent-violet: #8B5CF6;
+  --text-primary: #F1F5F9;
+  --text-secondary: #94A3B8;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --grid-line: rgba(0, 229, 255, 0.04);
+}
+
+html.light {
+  --bg-primary: #F1F5F9;
+  --bg-secondary: #FFFFFF;
+  --accent-cyan: #0284C7;
+  --accent-violet: #7C3AED;
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --border-subtle: rgba(15, 23, 42, 0.16);
+  --grid-line: rgba(2, 132, 199, 0.12);
+}
+
+@layer base {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #1e293b var(--bg-primary);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-body);
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    transition: background-color 0.35s ease, color 0.35s ease;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  html.light .border-white\/5,
+  html.light .border-white\/10 {
+    border-color: rgba(15, 23, 42, 0.16);
+  }
+
+  html.light .border-electric-cyan\/10 {
+    border-color: rgba(2, 132, 199, 0.28);
+  }
+
+  html.light .border-electric-cyan\/20,
+  html.light .border-electric-cyan\/25,
+  html.light .border-electric-cyan\/30 {
+    border-color: rgba(2, 132, 199, 0.42);
+  }
+
+  html.light .border-neon-violet\/10 {
+    border-color: rgba(124, 58, 237, 0.28);
+  }
+
+  html.light .border-neon-violet\/20,
+  html.light .border-neon-violet\/25,
+  html.light .border-neon-violet\/30 {
+    border-color: rgba(124, 58, 237, 0.42);
+  }
+
+  html.light .bg-deep-navy\/50,
+  html.light .bg-deep-navy\/80 {
+    background-color: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 6px 24px -6px rgba(15, 23, 42, 0.08);
+  }
+
+  html.light .bg-void-black\/80 {
+    background-color: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 8px 30px -8px rgba(15, 23, 42, 0.12);
+  }
+
+  html.light .bg-white\/\[0\.02\],
+  html.light .bg-white\/\[0\.03\] {
+    background-color: rgba(255, 255, 255, 0.85);
+    box-shadow: 0 4px 18px -4px rgba(15, 23, 42, 0.06);
+  }
+
+  html.light .grid-bg {
+    opacity: 0.85;
+  }
+
+  ::selection {
+    background-color: rgba(0, 229, 255, 0.25);
+    color: #fff;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+  }
+}
+
+@layer components {
+  .text-gradient-cyan {
+    background: linear-gradient(135deg, var(--accent-cyan), var(--accent-violet));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .glow-cyan {
+    box-shadow: 0 0 25px rgba(0, 229, 255, 0.2), 0 0 70px rgba(0, 229, 255, 0.08);
+  }
+
+  .glow-violet {
+    box-shadow: 0 0 25px rgba(139, 92, 246, 0.2), 0 0 70px rgba(139, 92, 246, 0.08);
+  }
+
+  .border-glow {
+    border: 1px solid rgba(0, 229, 255, 0.2);
+  }
+
+  .grid-bg {
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .section-container {
+    max-width: 1280px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+@layer utilities {
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-pulse-slow {
+    animation: pulse-slow 4s ease-in-out infinite;
+  }
+
+  .animate-grid-scroll {
+    animation: grid-scroll 20s linear infinite;
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes pulse-slow {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+@keyframes grid-scroll {
+  0% { background-position: 0 0; }
+  100% { background-position: 60px 60px; }
+}

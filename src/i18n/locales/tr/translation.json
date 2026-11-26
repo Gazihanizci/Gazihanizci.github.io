@@ -1,0 +1,256 @@
+{
+  "nav": {
+    "home": "Ana Sayfa",
+    "about": "Hakkımda",
+    "projects": "Projeler",
+    "skills": "Yetenekler",
+    "experience": "Kariyer",
+    "research": "Araştırma",
+    "community": "Topluluk",
+    "contact": "İletişim"
+  },
+  "hero": {
+    "badge": "BİLGİSAYAR MÜHENDİSİ",
+    "firstName": "GAZİHAN",
+    "lastName": "İZCİ",
+    "title": "Bilgisayar Mühendisi",
+    "subtitle": "Yazılım & Güvenlik Mimarı",
+    "description": "Yüksek ölçeklenebilirliğe sahip yazılım sistemleri, yapay zekâ destekli akıllı uygulamalar ve yeni nesil dijital deneyimler tasarlayıp hayata geçiriyorum.",
+    "github": "GitHub",
+    "linkedin": "LinkedIn",
+    "downloadCV": "CV İndir",
+    "scrollDown": "Keşfetmek için kaydır",
+    "terminal": {
+      "whoami": "$ whoami",
+      "whoamiResult1": "Gazihan İzci",
+      "whoamiResult2": "Bilgisayar Mühendisi",
+      "focus": "$ focus",
+      "focusItems": [
+        "Backend Mühendisliği",
+        "Full Stack Geliştirme",
+        "Mobil Uygulamalar",
+        "Siber Güvenlik & Zararlı Yazılım"
+      ]
+    }
+  },
+  "about": {
+    "sectionTag": "HAKKIMDA",
+    "title": "MÜHENDİSİN HİKÂYESİ",
+    "roleBadge": "Bilgisayar Mühendisi",
+    "p1": "Güçlü sistem mimarileri kurmaya, yüksek performanslı backend servisleri geliştirmeye ve gerçek dünya problemlerini çözen iddialı dijital ürünler inşa etmeye tutkuyla bağlı bir Bilgisayar Mühendisiyim.",
+    "p2": "Kurumsal düzeyde iş akışı motorlarından FinTech mobil platformlarına, zararlı yazılım analiz takımından TÜBİTAK destekli derin öğrenme ve kuantum sonrası kriptografi araştırmalarına kadar mühendislik disiplinini yenilikçi vizyonla birleştiriyorum.",
+    "p3": "Karmaşık teknik problemleri temiz, güvenilir, sürdürülebilir ve yüksek ölçekli yazılım çözümlerine dönüştürmekten güç alıyorum.",
+    "highlights": {
+      "backend": "Backend Sistemler",
+      "backendDesc": "Yüksek trafikli API'ler, mikroservis mantığı ve kaya gibi sağlam sunucu mimarileri",
+      "fullstack": "Full Stack Geliştirme",
+      "fullstackDesc": "Modern arayüzlerden veritabanına kadar uçtan uca kusursuz web platformları",
+      "mobile": "Mobil Geliştirme",
+      "mobileDesc": "Akıcı, güvenli ve yüksek performanslı çapraz platform mobil uygulamalar",
+      "security": "Siber Güvenlik",
+      "securityDesc": "Zararlı yazılım analizi, yan kanal güvenlik araştırmaları ve proaktif savunma",
+      "ml": "Makine Öğrenmesi",
+      "mlDesc": "Veri odaklı boru hatları ve karmaşık örüntü tanıma için derin öğrenme modelleri",
+      "research": "Araştırma & İnovasyon",
+      "researchDesc": "Kuantum sonrası kriptografi ve akademik Ar-Ge projelerinde sınırları zorlama"
+    }
+  },
+  "projects": {
+    "sectionTag": "PROJELER",
+    "title": "ÖNE ÇIKAN PROJELER",
+    "viewDetails": "Detayları İncele",
+    "viewGithub": "GitHub",
+    "technologies": "Teknolojiler",
+    "features": "Temel Özellikler",
+    "category": "Kategori",
+    "close": "Kapat",
+    "overview": "Proje Özeti",
+    "role": "Rolüm",
+    "challenges": "Zorluklar ve Çözümler",
+    "development": "Geliştirme Süreci",
+    "githubRepo": "GitHub Deposu",
+    "liveDemo": "Canlı Demo",
+    "comingSoon": "Yakında eklenecek",
+    "items": {
+      "fintech": {
+        "title": "FinTech Mobil Uygulaması",
+        "category": "Mobil / Backend",
+        "description": "Gerçek zamanlı yatırım takibi, hassas kâr/zarar analizi ve JWT ile güçlendirilmiş güvenli REST API mimarisi üzerine inşa edilen kapsamlı bir finans teknolojisi mobil platformu.",
+        "features": [
+          "Gerçek zamanlı yatırım takibi",
+          "Hassas kâr ve zarar hesaplama motoru",
+          "JWT tabanlı güvenli kimlik doğrulama",
+          "Ölçeklenebilir REST API mimarisi"
+        ]
+      },
+      "workflow": {
+        "title": "İş Akışı Motor Sistemi",
+        "category": "Full Stack / Kurumsal",
+        "description": "Çok adımlı onay mekanizmaları, paralel iş akışı yürütme, dinamik form oluşturucu, SLA takibi ve canlı süreç izleme sunan kurumsal düzeyde iş akışı orkestrasyon sistemi.",
+        "features": [
+          "Çok adımlı onay süreçleri",
+          "Paralel iş akışı yürütme",
+          "Rol tabanlı yetkilendirme",
+          "Otomatik görev atama",
+          "SLA takibi ve uyarı mekanizması",
+          "Dinamik form altyapısı",
+          "Gerçek zamanlı süreç izleme"
+        ]
+      },
+      "cybersecurity": {
+        "title": "Siber Güvenlik Farkındalık Uygulaması",
+        "category": "Mobil / Güvenlik",
+        "description": "Etkileşimli testler, uygulamalı güvenlik görevleri ve kapsamlı ilerleme takibi ile siber güvenlik bilincini üst seviyeye taşımak için geliştirilmiş mobil uygulama.",
+        "features": [
+          "Etkileşimli güvenlik farkındalık testleri",
+          "Uygulamalı siber güvenlik görevleri",
+          "Kullanıcı ilerleme ve yetkinlik takibi"
+        ]
+      },
+      "quantum": {
+        "title": "Kuantum Kriptografi ve Yan Kanal Analizi",
+        "category": "Araştırma / Güvenlik",
+        "description": "Güç tüketimi simülasyonu ve 1D-CNN derin öğrenme mimarisi kullanarak kuantum sonrası CRYSTALS-Kyber algoritmasının yan kanal saldırılarına karşı dayanıklılığını inceleyen ileri güvenlik araştırması.",
+        "features": [
+          "Kuantum sonrası güvenlik analizi",
+          "Güç tüketimi izi simülasyonu",
+          "1D-CNN ile derin öğrenme tabanlı yan kanal analizi",
+          "CRYSTALS-Kyber kriptografik zafiyet araştırması"
+        ]
+      },
+      "procurement": {
+        "title": "Yapay Zeka Destekli Tedarik Yönetim Sistemi",
+        "category": "Hackathon / Full Stack",
+        "description": "Tedarikçi yönetimi, akıllı teklif karşılaştırma, sipariş takibi ve şirket değerlendirme arayüzleriyle kurumsal satın alma süreçlerini dönüştüren hackathon projesi.",
+        "features": [
+          "Akıllı tedarikçi yönetimi",
+          "Teklif değerlendirme ve karşılaştırma",
+          "Uçtan uca sipariş takibi",
+          "Şirket performans değerlendirme arayüzleri"
+        ],
+        "note": "Hackathon Projesi"
+      },
+      "tfdb": {
+        "title": "Hayvan TFDB Veri Seti Hazırlama",
+        "category": "Araştırma / Veri Bilimi",
+        "description": "TÜBİTAK 1002 araştırma projesi kapsamında derin öğrenme modellerini beslemek üzere geliştirilen otomatik biyolojik veri toplama, temizleme ve dönüştürme veri hattı.",
+        "features": [
+          "Otomatik biyolojik veri toplama",
+          "Yüksek hassasiyetli veri temizleme",
+          "Yapılandırılmış veri dönüştürme",
+          "Derin öğrenme modelleri için veri seti hazırlama"
+        ],
+        "note": "TÜBİTAK 1002 Araştırma Projesi"
+      }
+    }
+  },
+  "skills": {
+    "sectionTag": "YETENEKLERİM",
+    "title": "TEKNİK YETKİNLİKLER",
+    "categories": {
+      "backend": "Backend",
+      "frontend": "Frontend",
+      "mobile": "Mobil",
+      "languages": "Programlama Dilleri",
+      "database": "Veritabanı",
+      "tools": "Araçlar ve DevOps",
+      "research": "Araştırma Alanları"
+    }
+  },
+  "experience": {
+    "sectionTag": "KARİYER",
+    "title": "KARİYER YOLCULUĞUM",
+    "education": "Eğitim",
+    "work": "Deneyim",
+    "items": {
+      "university": {
+        "period": "2022 — 2026",
+        "title": "Bilgisayar Mühendisliği",
+        "org": "Kastamonu Üniversitesi",
+        "description": "Yazılım mimarisi, sistem mühendisliği ve siber güvenlik araştırmaları odaklı Bilgisayar Mühendisliği lisans eğitimi.",
+        "type": "education"
+      },
+      "sanko": {
+        "period": "2024",
+        "title": "BT Stajyeri",
+        "org": "SANKO Holding",
+        "description": "Kurumsal ağ sistemleri, donanım altyapısı ve kritik bilgi teknolojileri operasyonları.",
+        "type": "work"
+      },
+      "zayotem": {
+        "period": "AKTİF TAKIM",
+        "title": "Zararlı Yazılım Takımı Üyesi",
+        "org": "Zayotem",
+        "description": "Zayotem Zararlı Yazılım Takımı'nda aktif görev — zararlı yazılım davranış analizi, tehdit incelemesi ve savunma güvenliği.",
+        "type": "work"
+      },
+      "btk": {
+        "period": "2026",
+        "title": "Full Stack Geliştirici Stajyeri",
+        "org": "Bilgi Teknolojileri ve İletişim Kurumu (BTK)",
+        "department": "Bilgi Sistemleri Dairesi",
+        "description": "Bilgi Sistemleri Dairesi bünyesinde kurumsal ölçekte full stack web uygulamaları geliştirme.",
+        "type": "work"
+      }
+    }
+  },
+  "research": {
+    "sectionTag": "ARAŞTIRMA",
+    "title": "ARAŞTIRMA VE GÜVENLİK",
+    "areas": {
+      "quantum": "Kuantum Kriptografi",
+      "kyber": "CRYSTALS-Kyber",
+      "pqc": "Kuantum Sonrası Kriptografi",
+      "sca": "Yan Kanal Analizi",
+      "power": "Güç Tüketimi Simülasyonu",
+      "cnn": "1D-CNN",
+      "python": "Python Tabanlı Veri Analizi"
+    }
+  },
+  "community": {
+    "sectionTag": "TOPLULUK",
+    "title": "TOPLULUK VE LİDERLİK",
+    "items": {
+      "gdg": {
+        "title": "GDG On Campus Kastamonu",
+        "role": "Kurucu Ekip — Organizasyon Departmanı"
+      },
+      "sibervatan": {
+        "title": "Siber Vatan 2025 Bootcamp",
+        "role": "Siber Güvenlik Bootcamp Katılımcısı"
+      },
+      "cybersec": {
+        "title": "Kastamonu Üniversitesi Siber Güvenlik Topluluğu",
+        "role": "Yönetim Ekibi"
+      },
+      "zayotem": {
+        "title": "Zayotem",
+        "role": "Zararlı Yazılım Takımı Üyesi"
+      }
+    },
+    "certificates": "Sertifikalar",
+    "certs": {
+      "cisco": "Cisco Networking Academy",
+      "sibervatan": "Siber Vatan 2025 Bootcamp",
+      "hackviser": "Hackviser CAPT",
+      "hackviser_ccf": "HACKVISER Certified Cybersecurity Foundations"
+    }
+  },
+  "contact": {
+    "sectionTag": "İLETİŞİM",
+    "title1": "BENİMLE BAŞLA,",
+    "title2": "SONUNA KADAR",
+    "title3": "GİDELİM.",
+    "subtitle": "Yarım kalan fikirlere değil, zirveye oynayan sistemlere varım.",
+    "description": "İlk satırdan sonuca kadar omuz omuza; gel, büyük hedefleri gerçeğe dönüştürelim.",
+    "email": "E-posta",
+    "github": "GitHub",
+    "linkedin": "LinkedIn",
+    "downloadCV": "CV İndir"
+  },
+  "footer": {
+    "designed": "Gazihan İzci tarafından tasarlandı ve geliştirildi",
+    "nexus": "Gazihan İzci — Bilgisayar Mühendisi",
+    "rights": "Tüm hakları saklıdır."
+  }
+}
