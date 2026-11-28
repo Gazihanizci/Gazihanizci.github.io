@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="giGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00E5FF"/>
+      <stop offset="100%" stop-color="#8B5CF6"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#080B14"/>
+  <path d="M32 6 L54 17 V34 C54 46 44.5 55 32 58 C19.5 55 10 46 10 34 V17 L32 6 Z" fill="#0F172A" stroke="url(#giGrad)" stroke-width="2.5"/>
+  <text x="31" y="40" text-anchor="middle" fill="url(#giGrad)" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="22" letter-spacing="1">Gİ</text>
+</svg>
