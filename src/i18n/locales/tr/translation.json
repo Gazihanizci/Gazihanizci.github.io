@@ -14,22 +14,24 @@
     "firstName": "GAZİHAN",
     "lastName": "İZCİ",
     "title": "Bilgisayar Mühendisi",
-    "subtitle": "Yazılım & Güvenlik Mimarı",
-    "description": "Yüksek ölçeklenebilirliğe sahip yazılım sistemleri, yapay zekâ destekli akıllı uygulamalar ve yeni nesil dijital deneyimler tasarlayıp hayata geçiriyorum.",
+    "subtitle": "Java Backend & Siber Güvenlik",
+    "description": "Java ve Spring Boot ile ölçeklenebilir backend mimarileri kuruyor, güvenli yazılım sistemleri ve siber güvenlik odaklı mühendislik çözümleri geliştiriyorum.",
     "github": "GitHub",
     "linkedin": "LinkedIn",
     "downloadCV": "CV İndir",
     "scrollDown": "Keşfetmek için kaydır",
     "terminal": {
       "whoami": "$ whoami",
-      "whoamiResult1": "Gazihan İzci",
-      "whoamiResult2": "Bilgisayar Mühendisi",
+      "whoamiResult1": "Gazihan İzci — Bilgisayar Mühendisi",
+      "whoamiResult2": "Java Backend · Sistem Mimarisi · Siber Güvenlik",
       "focus": "$ focus",
       "focusItems": [
-        "Backend Mühendisliği",
-        "Full Stack Geliştirme",
-        "Mobil Uygulamalar",
-        "Siber Güvenlik & Zararlı Yazılım"
+        "Java Backend Engineering",
+        "Full Stack Development",
+        "Mobile Application Development",
+        "Cybersecurity & Malware Analysis",
+        "Machine Learning & Research",
+        "Engineering Projects"
       ]
     }
   },
@@ -37,22 +39,22 @@
     "sectionTag": "HAKKIMDA",
     "title": "MÜHENDİSİN HİKÂYESİ",
     "roleBadge": "Bilgisayar Mühendisi",
-    "p1": "Güçlü sistem mimarileri kurmaya, yüksek performanslı backend servisleri geliştirmeye ve gerçek dünya problemlerini çözen iddialı dijital ürünler inşa etmeye tutkuyla bağlı bir Bilgisayar Mühendisiyim.",
-    "p2": "Kurumsal düzeyde iş akışı motorlarından FinTech mobil platformlarına, zararlı yazılım analiz takımından TÜBİTAK destekli derin öğrenme ve kuantum sonrası kriptografi araştırmalarına kadar mühendislik disiplinini yenilikçi vizyonla birleştiriyorum.",
-    "p3": "Karmaşık teknik problemleri temiz, güvenilir, sürdürülebilir ve yüksek ölçekli yazılım çözümlerine dönüştürmekten güç alıyorum.",
+    "p1": "Kastamonu Üniversitesi Bilgisayar Mühendisliği mezunu olarak ana odağımı Java ve Spring Boot ile backend geliştirme, REST API tasarımı, ilişkisel veritabanı modelleme ve sürdürülebilir sistem mimarileri oluşturuyor. Kurumsal İş Akışı Motoru ve FinTech Mobil Uygulaması gibi projelerde karmaşık iş kurallarını düzenli, güvenli ve bakımı kolay yazılımlara dönüştürdüm.",
+    "p2": "Yazılım mühendisliği yaklaşımımı siber güvenlik çalışmalarıyla güçlendiriyorum. Siber Vatan 2025 kapsamında Web Uygulama Sızma Testleri, Zararlı Yazılım Analizi, Siber Tehdit İstihbaratı (CTI) ve Blue Team alanlarında uygulamalı çalışmalar gerçekleştirdim; Zayotem Zararlı Yazılım Takımı üyesi olarak zararlı yazılım davranış analizi ve tehdit inceleme süreçlerinde yer aldım.",
+    "p3": "Bunlara ek olarak TÜBİTAK 1002 araştırma projesi, kuantum sonrası kriptografi ve yan kanal analizi çalışmalarıyla Ar-Ge yönümü geliştirirken; üniversite mühendislik takımlarında edindiğim takım çalışması deneyimini UDham yarışmasında aldığım ödülle taçlandırdım.",
     "highlights": {
-      "backend": "Backend Sistemler",
-      "backendDesc": "Yüksek trafikli API'ler, mikroservis mantığı ve kaya gibi sağlam sunucu mimarileri",
-      "fullstack": "Full Stack Geliştirme",
-      "fullstackDesc": "Modern arayüzlerden veritabanına kadar uçtan uca kusursuz web platformları",
-      "mobile": "Mobil Geliştirme",
-      "mobileDesc": "Akıcı, güvenli ve yüksek performanslı çapraz platform mobil uygulamalar",
-      "security": "Siber Güvenlik",
-      "securityDesc": "Zararlı yazılım analizi, yan kanal güvenlik araştırmaları ve proaktif savunma",
-      "ml": "Makine Öğrenmesi",
-      "mlDesc": "Veri odaklı boru hatları ve karmaşık örüntü tanıma için derin öğrenme modelleri",
-      "research": "Araştırma & İnovasyon",
-      "researchDesc": "Kuantum sonrası kriptografi ve akademik Ar-Ge projelerinde sınırları zorlama"
+      "backend": "Java Backend Mühendisliği",
+      "backendDesc": "Spring Boot, Hibernate, JPA, RESTful API, JWT güvenliği, veritabanı modelleme ve temiz mimari",
+      "fullstack": "Full Stack & Kurumsal Sistemler",
+      "fullstackDesc": "İş kurallarını ve onay süreçlerini sürdürülebilir, uçtan uca yazılım sistemlerine dönüştürme",
+      "mobile": "Mobil Uygulama Geliştirme",
+      "mobileDesc": "React Native ve Flutter ile backend servislerine entegre çapraz platform mobil uygulamalar",
+      "security": "Siber Güvenlik & Zararlı Yazılım",
+      "securityDesc": "Web sızma testi, zararlı yazılım analizi, CTI ve Blue Team deneyimiyle güvenli API geliştirme",
+      "ml": "Araştırma & Makine Öğrenmesi",
+      "mlDesc": "TÜBİTAK 1002 derin öğrenme veri hazırlama ve Python tabanlı kuantum sonrası yan kanal analizi",
+      "research": "Mühendislik Takımları & Başarı",
+      "researchDesc": "Üniversite İHA ve araç takımlarında teknik proje deneyimi ile UDham yarışması ödülü"
     }
   },
   "projects": {
@@ -74,71 +76,73 @@
     "items": {
       "fintech": {
         "title": "FinTech Mobil Uygulaması",
-        "category": "Mobil / Backend",
-        "description": "Gerçek zamanlı yatırım takibi, hassas kâr/zarar analizi ve JWT ile güçlendirilmiş güvenli REST API mimarisi üzerine inşa edilen kapsamlı bir finans teknolojisi mobil platformu.",
+        "category": "Java Backend / Mobil",
+        "description": "Spring Boot backend mimarisi ve React Native mobil istemcisiyle geliştirilen; güvenli REST API, JWT kimlik doğrulama, yatırım takibi ve kâr/zarar analizi sunan finansal yönetim uygulaması.",
         "features": [
-          "Gerçek zamanlı yatırım takibi",
-          "Hassas kâr ve zarar hesaplama motoru",
-          "JWT tabanlı güvenli kimlik doğrulama",
-          "Ölçeklenebilir REST API mimarisi"
+          "Spring Boot ile güvenli REST API mimarisi",
+          "JWT tabanlı kimlik doğrulama ve yetkilendirme",
+          "Yatırım takibi ve portföy izleme",
+          "Kâr ve zarar analiz hesaplamaları",
+          "Backend ve React Native mobil uygulama entegrasyonu"
         ]
       },
       "workflow": {
         "title": "İş Akışı Motor Sistemi",
-        "category": "Full Stack / Kurumsal",
-        "description": "Çok adımlı onay mekanizmaları, paralel iş akışı yürütme, dinamik form oluşturucu, SLA takibi ve canlı süreç izleme sunan kurumsal düzeyde iş akışı orkestrasyon sistemi.",
+        "category": "Java Backend / Kurumsal",
+        "description": "Java ve Spring Boot backend mühendisliği yetkinliğimi yansıtan; kurumsal iş süreçlerini çok adımlı ve paralel onay mekanizmalarıyla yöneten, React web ve React Native mobil entegrasyonlu sistem.",
         "features": [
-          "Çok adımlı onay süreçleri",
-          "Paralel iş akışı yürütme",
-          "Rol tabanlı yetkilendirme",
-          "Otomatik görev atama",
-          "SLA takibi ve uyarı mekanizması",
-          "Dinamik form altyapısı",
-          "Gerçek zamanlı süreç izleme"
+          "Çok adımlı ve paralel onay iş akışları",
+          "Dinamik form oluşturucu ve iş kuralları",
+          "Rol bazlı yetkilendirme ve görev atama",
+          "SLA takibi ve canlı süreç izleme",
+          "İlişkisel veritabanı tasarımı ve backend mimarisi",
+          "React web ve React Native mobil entegrasyonu"
         ]
       },
       "cybersecurity": {
         "title": "Siber Güvenlik Farkındalık Uygulaması",
-        "category": "Mobil / Güvenlik",
-        "description": "Etkileşimli testler, uygulamalı güvenlik görevleri ve kapsamlı ilerleme takibi ile siber güvenlik bilincini üst seviyeye taşımak için geliştirilmiş mobil uygulama.",
+        "category": "Mobil / Siber Güvenlik",
+        "description": "Flutter ve Firebase ile geliştirilen; etkileşimli güvenlik testleri, uygulamalı görevler ve kullanıcı ilerleme takibiyle siber güvenlik farkındalığını artırmayı hedefleyen mobil uygulama.",
         "features": [
-          "Etkileşimli güvenlik farkındalık testleri",
-          "Uygulamalı siber güvenlik görevleri",
-          "Kullanıcı ilerleme ve yetkinlik takibi"
+          "Etkileşimli siber güvenlik farkındalık testleri",
+          "Uygulamalı güvenlik görevleri",
+          "Firebase senkronizasyonlu kullanıcı ilerleme takibi",
+          "Siber güvenlik bilincini geliştiren yapı"
         ]
       },
       "quantum": {
         "title": "Kuantum Kriptografi ve Yan Kanal Analizi",
         "category": "Araştırma / Güvenlik",
-        "description": "Güç tüketimi simülasyonu ve 1D-CNN derin öğrenme mimarisi kullanarak kuantum sonrası CRYSTALS-Kyber algoritmasının yan kanal saldırılarına karşı dayanıklılığını inceleyen ileri güvenlik araştırması.",
+        "description": "Kuantum sonrası CRYSTALS-Kyber algoritmasının güvenliğini güç tüketimi simülasyonu ve Python tabanlı 1D-CNN derin öğrenme modeliyle yan kanal analizi açısından inceleyen akademik araştırma çalışması.",
         "features": [
-          "Kuantum sonrası güvenlik analizi",
+          "CRYSTALS-Kyber üzerinde kuantum sonrası kriptografi çalışması",
           "Güç tüketimi izi simülasyonu",
-          "1D-CNN ile derin öğrenme tabanlı yan kanal analizi",
-          "CRYSTALS-Kyber kriptografik zafiyet araştırması"
+          "1D-CNN modeli ile yan kanal analizi",
+          "Python tabanlı veri işleme ve analiz süreçleri"
         ]
       },
       "procurement": {
-        "title": "Yapay Zeka Destekli Tedarik Yönetim Sistemi",
+        "title": "Yapay Zekâ Destekli Tedarik Yönetim Sistemi",
         "category": "Hackathon / Full Stack",
-        "description": "Tedarikçi yönetimi, akıllı teklif karşılaştırma, sipariş takibi ve şirket değerlendirme arayüzleriyle kurumsal satın alma süreçlerini dönüştüren hackathon projesi.",
+        "description": "React ve REST API entegrasyonuyla geliştirilen; tedarikçi yönetimi, teklif değerlendirme, satın alma süreçleri ve stok takibini yapay zekâ destekli karar mekanizmalarıyla birleştiren hackathon projesi.",
         "features": [
-          "Akıllı tedarikçi yönetimi",
-          "Teklif değerlendirme ve karşılaştırma",
-          "Uçtan uca sipariş takibi",
-          "Şirket performans değerlendirme arayüzleri"
+          "Tedarikçi yönetimi ve değerlendirme",
+          "Teklif değerlendirme ve satın alma süreçleri",
+          "Stok ve sipariş takibi",
+          "Yapay zekâ destekli karar mekanizmaları",
+          "React arayüzü ve REST API entegrasyonu"
         ],
         "note": "Hackathon Projesi"
       },
       "tfdb": {
         "title": "Hayvan TFDB Veri Seti Hazırlama",
         "category": "Araştırma / Veri Bilimi",
-        "description": "TÜBİTAK 1002 araştırma projesi kapsamında derin öğrenme modellerini beslemek üzere geliştirilen otomatik biyolojik veri toplama, temizleme ve dönüştürme veri hattı.",
+        "description": "TÜBİTAK 1002 araştırma projesi kapsamında yürütülen; web scraping ile biyolojik veri toplama, veri temizleme, dönüştürme ve etiketleme süreçleriyle derin öğrenme modellerine veri hazırlama çalışması.",
         "features": [
-          "Otomatik biyolojik veri toplama",
-          "Yüksek hassasiyetli veri temizleme",
-          "Yapılandırılmış veri dönüştürme",
-          "Derin öğrenme modelleri için veri seti hazırlama"
+          "Web scraping ile biyolojik veri toplama",
+          "Veri temizleme ve yapısal dönüştürme",
+          "Veri etiketleme ve kalite kontrolü",
+          "Derin öğrenme modelleri için eğitim veri seti hazırlama"
         ],
         "note": "TÜBİTAK 1002 Araştırma Projesi"
       }
@@ -154,6 +158,7 @@
       "languages": "Programlama Dilleri",
       "database": "Veritabanı",
       "tools": "Araçlar ve DevOps",
+      "cybersecurity": "Siber Güvenlik",
       "research": "Araştırma Alanları"
     }
   },
@@ -167,21 +172,28 @@
         "period": "2022 — 2026",
         "title": "Bilgisayar Mühendisliği",
         "org": "Kastamonu Üniversitesi",
-        "description": "Yazılım mimarisi, sistem mühendisliği ve siber güvenlik araştırmaları odaklı Bilgisayar Mühendisliği lisans eğitimi.",
+        "description": "Yazılım mühendisliği, sistem tasarımı, programlama ve siber güvenlik alanlarında güçlü mühendislik altyapısı.",
         "type": "education"
       },
       "sanko": {
         "period": "2024",
         "title": "BT Stajyeri",
         "org": "SANKO Holding",
-        "description": "Kurumsal ağ sistemleri, donanım altyapısı ve kritik bilgi teknolojileri operasyonları.",
+        "description": "Kurumsal IT altyapısı, ağ sistemleri, donanım, sunucu ortamları ve bilgi teknolojileri operasyonları üzerine uygulamalı staj.",
+        "type": "work"
+      },
+      "sibervatan": {
+        "period": "2025",
+        "title": "Siber Güvenlik Bootcamp Katılımcısı",
+        "org": "Siber Vatan 2025",
+        "description": "Web sızma testleri, zararlı yazılım analizi, Siber Tehdit İstihbaratı (CTI) ve Blue Team alanlarında uygulamalı güvenlik çalışmaları.",
         "type": "work"
       },
       "zayotem": {
-        "period": "AKTİF TAKIM",
+        "period": "TAKIM ÜYESİ",
         "title": "Zararlı Yazılım Takımı Üyesi",
         "org": "Zayotem",
-        "description": "Zayotem Zararlı Yazılım Takımı'nda aktif görev — zararlı yazılım davranış analizi, tehdit incelemesi ve savunma güvenliği.",
+        "description": "Zararlı yazılım davranış analizi, tehdit inceleme çalışmaları ve savunma güvenliği farkındalığı üzerine takım çalışmaları.",
         "type": "work"
       },
       "btk": {
@@ -189,44 +201,108 @@
         "title": "Full Stack Geliştirici Stajyeri",
         "org": "Bilgi Teknolojileri ve İletişim Kurumu (BTK)",
         "department": "Bilgi Sistemleri Dairesi",
-        "description": "Bilgi Sistemleri Dairesi bünyesinde kurumsal ölçekte full stack web uygulamaları geliştirme.",
+        "description": "Bilgi Sistemleri Dairesi bünyesinde kurumsal uygulama geliştirme ve yazılım mühendisliği süreçlerine aktif katkı.",
         "type": "work"
       }
     }
   },
   "research": {
-    "sectionTag": "ARAŞTIRMA",
+    "sectionTag": "ARAŞTIRMA & GÜVENLİK",
     "title": "ARAŞTIRMA VE GÜVENLİK",
     "areas": {
-      "quantum": "Kuantum Kriptografi",
-      "kyber": "CRYSTALS-Kyber",
-      "pqc": "Kuantum Sonrası Kriptografi",
-      "sca": "Yan Kanal Analizi",
-      "power": "Güç Tüketimi Simülasyonu",
-      "cnn": "1D-CNN",
-      "python": "Python Tabanlı Veri Analizi"
+      "quantum": {
+        "title": "Kuantum Kriptografi",
+        "desc": "Kuantum sonrası dönem için kriptografik güvenlik temellerinin incelenmesi."
+      },
+      "kyber": {
+        "title": "CRYSTALS-Kyber",
+        "desc": "Kafes tabanlı anahtar kapsülleme mekanizmalarının güvenlik analizi."
+      },
+      "pqc": {
+        "title": "Kuantum Sonrası Kriptografi",
+        "desc": "Kuantum tehdit modellerine karşı dayanıklı şifreleme yaklaşımları."
+      },
+      "sca": {
+        "title": "Yan Kanal Analizi",
+        "desc": "Kriptografik uygulamalarda fiziksel sızıntı örüntülerinin incelenmesi."
+      },
+      "power": {
+        "title": "Güç Tüketimi Simülasyonu",
+        "desc": "Güvenlik değerlendirmesi için güç tüketimi izlerinin simüle edilmesi."
+      },
+      "cnn": {
+        "title": "1D-CNN",
+        "desc": "1 boyutlu evrişimli sinir ağları ile iz sınıflandırma ve analiz."
+      },
+      "python": {
+        "title": "Python Tabanlı Veri Analizi",
+        "desc": "Python ile tekrarlanabilir veri işleme ve modelleme süreçleri."
+      },
+      "tubitak": {
+        "title": "TÜBİTAK 1002 Araştırma Projesi",
+        "desc": "Biyolojik veri toplama, temizleme ve derin öğrenme veri seti hazırlama."
+      }
+    },
+    "sibervatan": {
+      "tag": "SİBER VATAN 2025 BOOTCAMP",
+      "title": "Uygulamalı Siber Güvenlik Disiplinleri",
+      "subtitle": "Saldırı ve savunma perspektiflerini güvenli Java backend, API güvenliği ve sistem mühendisliği yaklaşımımla birleştiriyorum.",
+      "tracks": {
+        "pentest": {
+          "title": "Web Application Penetration Testing",
+          "desc": "Web uygulama sızma testleri, zafiyet analizi ve güvenli API geliştirme pratiği."
+        },
+        "malware": {
+          "title": "Malware Analysis",
+          "desc": "Zararlı yazılım analizi, davranış inceleme ve tehdit değerlendirme çalışmaları."
+        },
+        "cti": {
+          "title": "Cyber Threat Intelligence (CTI)",
+          "desc": "Siber tehdit istihbaratı, tehdit araştırma ve analiz süreçleri."
+        },
+        "blueteam": {
+          "title": "Blue Team",
+          "desc": "Savunma güvenliği, tehdit farkındalığı ve sistem dayanıklılığı odaklı çalışmalar."
+        }
+      }
     }
   },
   "community": {
-    "sectionTag": "TOPLULUK",
+    "sectionTag": "TOPLULUK & TAKIMLAR",
     "title": "TOPLULUK VE LİDERLİK",
     "items": {
       "gdg": {
         "title": "GDG On Campus Kastamonu",
         "role": "Kurucu Ekip — Organizasyon Departmanı"
       },
-      "sibervatan": {
-        "title": "Siber Vatan 2025 Bootcamp",
-        "role": "Siber Güvenlik Bootcamp Katılımcısı"
-      },
       "cybersec": {
         "title": "Kastamonu Üniversitesi Siber Güvenlik Topluluğu",
         "role": "Yönetim Ekibi"
+      },
+      "sibervatan": {
+        "title": "Siber Vatan 2025",
+        "role": "Siber Güvenlik Bootcamp Katılımcısı"
       },
       "zayotem": {
         "title": "Zayotem",
         "role": "Zararlı Yazılım Takımı Üyesi"
       }
+    },
+    "teamsTitle": "MÜHENDİSLİK TAKIMLARI VE BAŞARILAR",
+    "teams": {
+      "andromeda": {
+        "title": "Andromeda İHA Takımı",
+        "desc": "Kastamonu Üniversitesi bünyesinde İHA teknolojileri, mühendislik takımı çalışması ve proje geliştirme süreçlerinde aktif deneyim."
+      },
+      "serifebaci": {
+        "title": "Şerife Bacının Torunları Araba Takımı",
+        "desc": "Kastamonu Üniversitesi bünyesinde mühendislik projeleri, teknik geliştirme ve takım çalışması süreçlerinde aktif deneyim."
+      }
+    },
+    "udham": {
+      "badge": "ÖDÜLLÜ BAŞARI",
+      "title": "UDham Yarışması Ödülü",
+      "desc": "UDham yarışmasında kazanılan ödül ile mühendislik problem çözme ve takım proje geliştirme başarısı."
     },
     "certificates": "Sertifikalar",
     "certs": {
@@ -238,11 +314,11 @@
   },
   "contact": {
     "sectionTag": "İLETİŞİM",
-    "title1": "BENİMLE BAŞLA,",
-    "title2": "SONUNA KADAR",
-    "title3": "GİDELİM.",
-    "subtitle": "Yarım kalan fikirlere değil, zirveye oynayan sistemlere varım.",
-    "description": "İlk satırdan sonuca kadar omuz omuza; gel, büyük hedefleri gerçeğe dönüştürelim.",
+    "title1": "GÜVENLİ VE SAĞLAM",
+    "title2": "SİSTEMLER",
+    "title3": "İNŞA EDELİM.",
+    "subtitle": "Java backend geliştirme, yazılım mühendisliği, siber güvenlik ve teknik projeler alanlarında iş birliklerine açığım.",
+    "description": "Backend mimarileri, güvenli yazılım geliştirme veya mühendislik projeleri için iletişime geçebilirsiniz.",
     "email": "E-posta",
     "github": "GitHub",
     "linkedin": "LinkedIn",

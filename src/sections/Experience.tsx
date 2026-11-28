@@ -7,6 +7,7 @@ import { useReducedMotion } from '../hooks/useReducedMotion';
 const timelineItems = [
   { key: 'university', type: 'education' },
   { key: 'sanko', type: 'work' },
+  { key: 'sibervatan', type: 'work' },
   { key: 'zayotem', type: 'work' },
   { key: 'btk', type: 'work' },
 ];

@@ -141,7 +141,7 @@ export default function Hero() {
               <div className="h-2.5 w-2.5 rounded-full bg-red-500/60" />
               <div className="h-2.5 w-2.5 rounded-full bg-yellow-500/60" />
               <div className="h-2.5 w-2.5 rounded-full bg-green-500/60" />
-              <span className="ml-2 font-mono text-[10px] text-muted-gray">nexus-terminal</span>
+              <span className="ml-2 font-mono text-[10px] text-muted-gray">gazihan@dev:~</span>
             </div>
             <div className="p-4 font-mono text-xs leading-relaxed">
               {terminalLines.map((line, i) => (

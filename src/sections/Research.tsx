@@ -1,6 +1,19 @@
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
-import { Shield, Cpu, Binary, Activity, Zap, BrainCircuit, FileCode } from 'lucide-react';
+import {
+  Shield,
+  Cpu,
+  Binary,
+  Activity,
+  Zap,
+  BrainCircuit,
+  FileCode,
+  Database,
+  GlobeLock,
+  Bug,
+  Radar,
+  ShieldCheck,
+} from 'lucide-react';
 import SectionHeading from '../components/ui/SectionHeading';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 
@@ -12,6 +25,14 @@ const researchAreas = [
   { key: 'power', icon: Zap, accent: 'cyan' },
   { key: 'cnn', icon: BrainCircuit, accent: 'violet' },
   { key: 'python', icon: FileCode, accent: 'cyan' },
+  { key: 'tubitak', icon: Database, accent: 'violet' },
+];
+
+const siberVatanTracks = [
+  { key: 'pentest', icon: GlobeLock, accent: 'cyan' },
+  { key: 'malware', icon: Bug, accent: 'violet' },
+  { key: 'cti', icon: Radar, accent: 'cyan' },
+  { key: 'blueteam', icon: ShieldCheck, accent: 'violet' },
 ];
 
 export default function Research() {
@@ -51,9 +72,12 @@ export default function Research() {
                     isCyan ? 'text-electric-cyan' : 'text-neon-violet'
                   }`}
                 />
-                <h3 className="font-heading text-sm font-semibold text-soft-white">
-                  {t(`research.areas.${area.key}`)}
+                <h3 className="mb-1.5 font-heading text-sm font-semibold text-soft-white">
+                  {t(`research.areas.${area.key}.title`)}
                 </h3>
+                <p className="text-xs leading-relaxed text-muted-gray">
+                  {t(`research.areas.${area.key}.desc`)}
+                </p>
 
                 <div
                   className={`absolute right-0 top-0 h-6 w-6 border-r border-t transition-colors ${
@@ -66,8 +90,62 @@ export default function Research() {
             );
           })}
         </div>
+
+        {/* Siber Vatan 2025 Applied Security Tracks */}
+        <motion.div
+          initial={reduced ? {} : { opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-50px' }}
+          transition={{ duration: 0.5, delay: 0.2 }}
+          className="mt-16 border border-electric-cyan/15 bg-deep-navy/40 p-6 sm:p-8"
+        >
+          <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <span className="font-mono text-[11px] tracking-widest text-electric-cyan uppercase">
+                {t('research.sibervatan.tag')}
+              </span>
+              <h3 className="mt-1 font-heading text-xl font-bold text-soft-white sm:text-2xl">
+                {t('research.sibervatan.title')}
+              </h3>
+            </div>
+            <p className="max-w-md text-xs leading-relaxed text-muted-gray sm:text-right">
+              {t('research.sibervatan.subtitle')}
+            </p>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {siberVatanTracks.map((track, i) => {
+              const Icon = track.icon;
+              const isCyan = track.accent === 'cyan';
+              return (
+                <motion.div
+                  key={track.key}
+                  initial={reduced ? {} : { opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: i * 0.08 }}
+                  className={`border p-5 transition-all ${
+                    isCyan
+                      ? 'border-electric-cyan/15 bg-electric-cyan/[0.02] hover:border-electric-cyan/35'
+                      : 'border-neon-violet/15 bg-neon-violet/[0.02] hover:border-neon-violet/35'
+                  }`}
+                >
+                  <Icon
+                    size={20}
+                    className={`mb-3 ${isCyan ? 'text-electric-cyan' : 'text-neon-violet'}`}
+                  />
+                  <h4 className="mb-1.5 font-heading text-sm font-semibold text-soft-white">
+                    {t(`research.sibervatan.tracks.${track.key}.title`)}
+                  </h4>
+                  <p className="text-xs leading-relaxed text-muted-gray">
+                    {t(`research.sibervatan.tracks.${track.key}.desc`)}
+                  </p>
+                </motion.div>
+              );
+            })}
+          </div>
+        </motion.div>
       </div>
     </section>
   );
 }
-

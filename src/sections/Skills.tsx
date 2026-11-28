@@ -11,7 +11,8 @@ const categoryColors: Record<string, string> = {
   languages: 'neon-violet',
   database: 'electric-cyan',
   tools: 'neon-violet',
-  research: 'electric-cyan',
+  cybersecurity: 'electric-cyan',
+  research: 'neon-violet',
 };
 
 export default function Skills() {

@@ -14,22 +14,24 @@
     "firstName": "GAZİHAN",
     "lastName": "İZCİ",
     "title": "Computer Engineer",
-    "subtitle": "Software & Security Architect",
-    "description": "Engineering high-impact, resilient software systems, intelligent applications, and next-generation digital experiences from backend architecture to post-quantum security.",
+    "subtitle": "Java Backend & Cybersecurity",
+    "description": "Engineering Java & Spring Boot backend architectures, secure software systems, and applied solutions across cybersecurity and research.",
     "github": "GitHub",
     "linkedin": "LinkedIn",
     "downloadCV": "Download CV",
     "scrollDown": "Scroll to explore",
     "terminal": {
       "whoami": "$ whoami",
-      "whoamiResult1": "Gazihan Izci",
-      "whoamiResult2": "Computer Engineer",
+      "whoamiResult1": "Gazihan Izci — Computer Engineer",
+      "whoamiResult2": "Java Backend · System Architecture · Cybersecurity",
       "focus": "$ focus",
       "focusItems": [
-        "Backend Engineering",
+        "Java Backend Engineering",
         "Full Stack Development",
-        "Mobile Applications",
-        "Cyber Security & Malware"
+        "Mobile Application Development",
+        "Cybersecurity & Malware Analysis",
+        "Machine Learning & Research",
+        "Engineering Projects"
       ]
     }
   },
@@ -37,22 +39,22 @@
     "sectionTag": "ABOUT",
     "title": "ABOUT THE ENGINEER",
     "roleBadge": "Computer Engineer",
-    "p1": "I am a Computer Engineer driven by deep system architecture, high-performance backend engineering, and building ambitious digital products that solve real-world problems at scale.",
-    "p2": "Across enterprise-grade workflow engines, fintech mobile platforms, malware analysis teams, and TÜBİTAK-backed deep learning & post-quantum cryptography research, I bridge rigorous engineering with bold innovation.",
-    "p3": "I thrive on turning complex technical challenges into clean, battle-tested, and remarkably scalable software solutions.",
+    "p1": "I am a Computer Engineering graduate from Kastamonu University focused on Java and Spring Boot backend engineering, REST API design, relational database modeling, and scalable system architecture. Through projects such as an enterprise Workflow Engine and a FinTech mobile application, I translate complex business rules into maintainable, secure software.",
+    "p2": "Alongside software engineering, I actively work in cybersecurity. During the Siber Vatan 2025 Bootcamp, I completed hands-on training in Web Application Penetration Testing, Malware Analysis, Cyber Threat Intelligence (CTI), and Blue Team defense, and I contribute to threat and behavior investigations as a member of the Zayotem Malware Analysis Team.",
+    "p3": "My engineering approach is reinforced by academic R&D—including a TÜBİTAK 1002 research project and post-quantum cryptography side-channel analysis—as well as university engineering teams and an award earned at the UDham competition.",
     "highlights": {
-      "backend": "Backend Systems",
-      "backendDesc": "Architecting high-throughput APIs, microservices, and rock-solid server-side foundations",
-      "fullstack": "Full Stack Development",
-      "fullstackDesc": "Delivering seamless, responsive end-to-end web platforms with modern engineering",
-      "mobile": "Mobile Development",
-      "mobileDesc": "Crafting fluid, secure cross-platform mobile applications with native-grade feel",
-      "security": "Cyber Security",
-      "securityDesc": "Malware analysis, side-channel security research, and proactive defense engineering",
-      "ml": "Machine Learning",
-      "mlDesc": "Building data-driven pipelines and deep learning models for complex pattern recognition",
-      "research": "Research & Innovation",
-      "researchDesc": "Pushing boundaries in post-quantum cryptography and academic R&D projects"
+      "backend": "Java Backend Engineering",
+      "backendDesc": "Spring Boot, Hibernate, JPA, RESTful APIs, JWT security, database modeling, and clean backend architecture",
+      "fullstack": "Full Stack & Enterprise Systems",
+      "fullstackDesc": "Translating business rules and approval workflows into maintainable, end-to-end web platforms",
+      "mobile": "Mobile Application Development",
+      "mobileDesc": "Cross-platform mobile apps with React Native and Flutter integrated seamlessly with backend APIs",
+      "security": "Cybersecurity & Malware Analysis",
+      "securityDesc": "Web pentesting, malware behavior analysis, CTI, and Blue Team defense applied to secure API design",
+      "ml": "Research & Machine Learning",
+      "mlDesc": "TÜBİTAK 1002 deep learning dataset pipelines and Python-based post-quantum side-channel analysis",
+      "research": "Engineering Teams & Competitions",
+      "researchDesc": "Collaborative problem solving in university UAV & vehicle teams and UDham competition recognition"
     }
   },
   "projects": {
@@ -74,71 +76,73 @@
     "items": {
       "fintech": {
         "title": "FinTech Mobile Application",
-        "category": "Mobile / Backend",
-        "description": "A powerful, security-first fintech mobile platform engineered with real-time investment tracking, precision profit/loss analytics, and JWT-hardened REST API architecture.",
+        "category": "Java Backend / Mobile",
+        "description": "A financial management mobile application combining a Spring Boot backend with a React Native client, delivering secure REST APIs, JWT authentication, investment tracking, and profit/loss analytics.",
         "features": [
-          "Real-time investment tracking",
-          "Precision profit and loss calculation",
-          "JWT-secured user authentication",
-          "Scalable REST API architecture"
+          "Secure REST API architecture with Spring Boot",
+          "JWT-based authentication and user management",
+          "Investment tracking and portfolio monitoring",
+          "Profit and loss calculation engine",
+          "Seamless backend and React Native integration"
         ]
       },
       "workflow": {
         "title": "Workflow Engine System",
-        "category": "Full Stack / Enterprise",
-        "description": "An enterprise-grade orchestration and workflow engine powering multi-step approvals, parallel execution paths, dynamic forms, SLA enforcement, and live process monitoring.",
+        "category": "Java Backend / Enterprise",
+        "description": "An enterprise workflow engine showcasing Java and Spring Boot backend engineering—translating complex organizational rules into multi-step and parallel approval flows with React web and React Native mobile clients.",
         "features": [
-          "Multi-step approval processes",
-          "Parallel workflow execution",
-          "Role-based authorization",
-          "Automated task assignment",
-          "SLA tracking & alerts",
-          "Dynamic form builder",
-          "Real-time process monitoring"
+          "Multi-step and parallel approval workflows",
+          "Dynamic form builder and process rules",
+          "Role-based authorization and task assignment",
+          "SLA tracking and live process monitoring",
+          "Relational database design and backend architecture",
+          "React web and React Native mobile integration"
         ]
       },
       "cybersecurity": {
         "title": "Cyber Security Awareness Application",
-        "category": "Mobile / Security",
-        "description": "An engaging cross-platform mobile application built to elevate cybersecurity literacy through interactive challenges, gamified tasks, and real-time progress tracking.",
+        "category": "Mobile / Cybersecurity",
+        "description": "A cross-platform mobile application built with Flutter and Firebase to strengthen cybersecurity awareness through interactive quizzes, practical tasks, and cloud-synced progress tracking.",
         "features": [
           "Interactive security awareness quizzes",
-          "Hands-on security tasks",
-          "User progress & mastery tracking"
+          "Practical cybersecurity tasks and scenarios",
+          "User progress tracking with Firebase sync",
+          "Focused on practical cybersecurity awareness"
         ]
       },
       "quantum": {
         "title": "Quantum Cryptography & Side-Channel Analysis",
         "category": "Research / Security",
-        "description": "Cutting-edge cryptographic security research evaluating post-quantum CRYSTALS-Kyber implementations via power consumption simulation and 1D-CNN side-channel attacks.",
+        "description": "An academic security study analyzing the post-quantum CRYSTALS-Kyber algorithm through simulated power consumption traces and Python-based 1D-CNN side-channel analysis.",
         "features": [
-          "Post-quantum security analysis",
+          "Post-quantum cryptography study on CRYSTALS-Kyber",
           "Power consumption trace simulation",
-          "Deep learning side-channel analysis (1D-CNN)",
-          "CRYSTALS-Kyber vulnerability research"
+          "Side-channel analysis with 1D-CNN models",
+          "Python-based data processing and evaluation"
         ]
       },
       "procurement": {
         "title": "AI-Powered Procurement Management System",
         "category": "Hackathon / Full Stack",
-        "description": "A high-velocity hackathon solution reimagining enterprise procurement with AI-assisted supplier evaluation, offer comparison, and end-to-end order tracking.",
+        "description": "A web-based hackathon project built with React and REST API integrations to streamline procurement workflows, supplier evaluation, quotation tracking, and inventory processes.",
         "features": [
-          "Intelligent supplier management",
-          "Offer comparison & management",
-          "End-to-end order tracking",
-          "Company evaluation interfaces"
+          "Supplier management and evaluation",
+          "Quotation and procurement process tracking",
+          "Inventory monitoring interfaces",
+          "AI-assisted decision support mechanisms",
+          "React frontend with REST API integration"
         ],
         "note": "Hackathon Project"
       },
       "tfdb": {
         "title": "Animal TFDB Dataset Preparation",
         "category": "Research / Data Science",
-        "description": "Automated biological data harvesting, cleansing, and transformation pipeline engineered to power deep learning models under a TÜBİTAK 1002 research initiative.",
+        "description": "A biological data collection and preprocessing pipeline developed within a TÜBİTAK 1002 research project—automating web scraping, cleaning, transformation, and labeling for deep learning models.",
         "features": [
-          "Automated biological data collection",
-          "High-precision data cleaning",
-          "Structured data transformation",
-          "Deep learning-ready dataset curation"
+          "Biological data collection via web scraping",
+          "Data cleaning and structural transformation",
+          "Dataset labeling and curation",
+          "Preparation of deep learning-ready datasets"
         ],
         "note": "TÜBİTAK 1002 Research Project"
       }
@@ -154,6 +158,7 @@
       "languages": "Programming Languages",
       "database": "Database",
       "tools": "Tools & DevOps",
+      "cybersecurity": "Cybersecurity",
       "research": "Research Areas"
     }
   },
@@ -167,66 +172,137 @@
         "period": "2022 — 2026",
         "title": "Computer Engineering",
         "org": "Kastamonu University",
-        "description": "Bachelor's degree in Computer Engineering with focus on software architecture, systems, and cybersecurity research.",
+        "description": "Bachelor's degree in Computer Engineering building strong foundations in software engineering, system design, programming, and cybersecurity.",
         "type": "education"
       },
       "sanko": {
         "period": "2024",
-        "title": "IT Internship",
+        "title": "IT Intern",
         "org": "SANKO Holding",
-        "description": "Enterprise network systems, hardware infrastructure, and mission-critical IT operations.",
+        "description": "Hands-on experience in enterprise IT infrastructure, network systems, hardware, server environments, and daily IT operations.",
+        "type": "work"
+      },
+      "sibervatan": {
+        "period": "2025",
+        "title": "Cybersecurity Bootcamp Participant",
+        "org": "Siber Vatan 2025",
+        "description": "Applied training across Web Application Penetration Testing, Malware Analysis, Cyber Threat Intelligence (CTI), and Blue Team defense.",
         "type": "work"
       },
       "zayotem": {
-        "period": "ACTIVE TEAM",
+        "period": "TEAM MEMBER",
         "title": "Malware Analysis Team Member",
         "org": "Zayotem",
-        "description": "Active member of the Malware Analysis Team — threat analysis, malicious software behavior investigation, and defensive security.",
+        "description": "Contributing to malware behavior analysis, threat investigation, and defensive security awareness as a team member.",
         "type": "work"
       },
       "btk": {
         "period": "2026",
-        "title": "Full Stack Developer Internship",
+        "title": "Full Stack Developer Intern",
         "org": "Information and Communication Technologies Authority (BTK)",
         "department": "Information Systems Department",
-        "description": "Developing full stack enterprise web solutions within the Information Systems Department.",
+        "description": "Developed enterprise applications and contributed to software engineering workflows within the Information Systems Department.",
         "type": "work"
       }
     }
   },
   "research": {
-    "sectionTag": "RESEARCH",
+    "sectionTag": "RESEARCH & SECURITY",
     "title": "RESEARCH & SECURITY",
     "areas": {
-      "quantum": "Quantum Cryptography",
-      "kyber": "CRYSTALS-Kyber",
-      "pqc": "Post-Quantum Cryptography",
-      "sca": "Side-Channel Analysis",
-      "power": "Power Consumption Simulation",
-      "cnn": "1D-CNN",
-      "python": "Python-Based Data Analysis"
+      "quantum": {
+        "title": "Quantum Cryptography",
+        "desc": "Studying cryptographic security foundations in the post-quantum era."
+      },
+      "kyber": {
+        "title": "CRYSTALS-Kyber",
+        "desc": "Evaluating lattice-based key encapsulation mechanisms."
+      },
+      "pqc": {
+        "title": "Post-Quantum Cryptography",
+        "desc": "Exploring resilience against quantum-capable threat models."
+      },
+      "sca": {
+        "title": "Side-Channel Analysis",
+        "desc": "Investigating physical leakage patterns in cryptographic implementations."
+      },
+      "power": {
+        "title": "Power Consumption Simulation",
+        "desc": "Generating and analyzing simulated power traces for security evaluation."
+      },
+      "cnn": {
+        "title": "1D-CNN",
+        "desc": "Applying 1D convolutional neural networks to trace classification."
+      },
+      "python": {
+        "title": "Python-Based Data Analysis",
+        "desc": "Building reproducible preprocessing and analysis pipelines in Python."
+      },
+      "tubitak": {
+        "title": "TÜBİTAK 1002 Research Project",
+        "desc": "Biological data scraping, cleaning, and deep learning dataset curation."
+      }
+    },
+    "sibervatan": {
+      "tag": "SIBER VATAN 2025 BOOTCAMP",
+      "title": "Applied Cybersecurity Disciplines",
+      "subtitle": "Connecting offensive and defensive security perspectives directly to secure Java backend and API engineering.",
+      "tracks": {
+        "pentest": {
+          "title": "Web Application Penetration Testing",
+          "desc": "Web vulnerability assessment, application security testing, and secure API hardening."
+        },
+        "malware": {
+          "title": "Malware Analysis",
+          "desc": "Malicious software behavior investigation, static/dynamic inspection, and threat assessment."
+        },
+        "cti": {
+          "title": "Cyber Threat Intelligence (CTI)",
+          "desc": "Threat actor research, indicator analysis, and actionable intelligence workflows."
+        },
+        "blueteam": {
+          "title": "Blue Team",
+          "desc": "Defensive security operations, threat awareness, and system resilience practices."
+        }
+      }
     }
   },
   "community": {
-    "sectionTag": "COMMUNITY",
+    "sectionTag": "COMMUNITY & TEAMS",
     "title": "COMMUNITY & LEADERSHIP",
     "items": {
       "gdg": {
         "title": "GDG On Campus Kastamonu",
         "role": "Founding Team — Organization Department"
       },
-      "sibervatan": {
-        "title": "Siber Vatan 2025 Bootcamp",
-        "role": "Cyber Security Bootcamp Participant"
-      },
       "cybersec": {
         "title": "Kastamonu University Cyber Security Community",
         "role": "Management Team"
+      },
+      "sibervatan": {
+        "title": "Siber Vatan 2025",
+        "role": "Cybersecurity Bootcamp Participant"
       },
       "zayotem": {
         "title": "Zayotem",
         "role": "Malware Analysis Team Member"
       }
+    },
+    "teamsTitle": "ENGINEERING TEAMS & ACHIEVEMENTS",
+    "teams": {
+      "andromeda": {
+        "title": "Andromeda UAV Team",
+        "desc": "Kastamonu University engineering team experience focused on UAV technologies, collaborative engineering, and project development."
+      },
+      "serifebaci": {
+        "title": "Şerife Bacının Torunları Car Team",
+        "desc": "Kastamonu University engineering team experience centered on technical development, teamwork, and applied problem solving."
+      }
+    },
+    "udham": {
+      "badge": "AWARD WINNER",
+      "title": "UDham Competition Award",
+      "desc": "Recognized with an award at the UDham competition, reflecting applied engineering teamwork and technical problem solving."
     },
     "certificates": "Certificates",
     "certs": {
@@ -238,11 +314,11 @@
   },
   "contact": {
     "sectionTag": "CONTACT",
-    "title1": "START WITH ME,",
-    "title2": "LET'S GO ALL THE WAY",
-    "title3": "TO THE TOP.",
-    "subtitle": "Not just ideas — I build systems engineered to win.",
-    "description": "From the first line of code to full-scale impact, let's see it through together.",
+    "title1": "LET'S ENGINEER",
+    "title2": "RESILIENT",
+    "title3": "SYSTEMS.",
+    "subtitle": "Open to collaborations in Java backend engineering, software architecture, and cybersecurity.",
+    "description": "Reach out to discuss backend systems, security-focused engineering, or technical projects.",
     "email": "Email",
     "github": "GitHub",
     "linkedin": "LinkedIn",

@@ -18,7 +18,7 @@ export default function SectionHeading({ tag, title }: Props) {
       className="mb-10 text-center md:mb-16"
     >
       <span className="mb-3 inline-block font-mono text-[11px] tracking-[0.25em] text-electric-cyan uppercase sm:mb-4 sm:text-xs sm:tracking-[0.3em]">
-        {'// '}{tag}
+        {tag}
       </span>
       <h2 className="font-heading text-3xl font-bold tracking-tight text-soft-white sm:text-4xl md:text-5xl lg:text-6xl">
         {title}

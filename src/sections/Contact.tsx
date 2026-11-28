@@ -49,7 +49,7 @@ export default function Contact() {
           transition={{ duration: 0.8 }}
           className="mb-4 text-center font-mono text-xs tracking-[0.3em] text-electric-cyan"
         >
-          {'// '}{t('contact.sectionTag')}
+          {t('contact.sectionTag')}
         </motion.div>
 
         <motion.div

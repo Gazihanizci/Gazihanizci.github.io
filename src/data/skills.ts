@@ -74,13 +74,24 @@ export const skillCategories: SkillCategory[] = [
     ],
   },
   {
+    key: 'cybersecurity',
+    titleKey: 'skills.categories.cybersecurity',
+    skills: [
+      { name: 'Web Penetration Testing' },
+      { name: 'Malware Analysis' },
+      { name: 'Cyber Threat Intelligence (CTI)' },
+      { name: 'Blue Team' },
+    ],
+  },
+  {
     key: 'research',
     titleKey: 'skills.categories.research',
     skills: [
       { name: 'Cyber Security' },
       { name: 'Machine Learning' },
       { name: 'Deep Learning' },
+      { name: 'Post-Quantum Cryptography' },
+      { name: 'Side-Channel Analysis' },
     ],
   },
 ];
-
