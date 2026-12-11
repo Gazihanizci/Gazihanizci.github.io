@@ -15,10 +15,33 @@ export const skillCategories: SkillCategory[] = [
     skills: [
       { name: 'Java' },
       { name: 'Spring Boot' },
-      { name: 'Hibernate' },
-      { name: 'JPA' },
+      { name: 'Hibernate / JPA' },
       { name: 'RESTful API' },
       { name: 'JWT' },
+      { name: 'RBAC' },
+    ],
+  },
+  {
+    key: 'database',
+    titleKey: 'skills.categories.database',
+    skills: [
+      { name: 'PostgreSQL' },
+      { name: 'MySQL' },
+    ],
+  },
+  {
+    key: 'languages',
+    titleKey: 'skills.categories.languages',
+    skills: [
+      { name: 'Java' },
+      { name: 'Python' },
+      { name: 'TypeScript' },
+      { name: 'JavaScript' },
+      { name: 'SQL' },
+      { name: 'Go' },
+      { name: 'C / C++' },
+      { name: 'C#' },
+      { name: 'PHP' },
     ],
   },
   {
@@ -26,40 +49,17 @@ export const skillCategories: SkillCategory[] = [
     titleKey: 'skills.categories.frontend',
     skills: [
       { name: 'React' },
-      { name: 'JavaScript' },
       { name: 'TypeScript' },
-      { name: 'HTML' },
-      { name: 'CSS' },
+      { name: 'JavaScript' },
+      { name: 'HTML / CSS' },
     ],
   },
   {
     key: 'mobile',
     titleKey: 'skills.categories.mobile',
     skills: [
-      { name: 'Flutter' },
       { name: 'React Native' },
-    ],
-  },
-  {
-    key: 'languages',
-    titleKey: 'skills.categories.languages',
-    skills: [
-      { name: 'Python' },
-      { name: 'Java' },
-      { name: 'C' },
-      { name: 'C++' },
-      { name: 'C#' },
-      { name: 'PHP' },
-      { name: 'Go' },
-      { name: 'SQL' },
-    ],
-  },
-  {
-    key: 'database',
-    titleKey: 'skills.categories.database',
-    skills: [
-      { name: 'MySQL' },
-      { name: 'PostgreSQL' },
+      { name: 'Flutter' },
     ],
   },
   {
@@ -69,8 +69,7 @@ export const skillCategories: SkillCategory[] = [
       { name: 'Git' },
       { name: 'Docker' },
       { name: 'Linux' },
-      { name: 'Swagger' },
-      { name: 'OpenAPI' },
+      { name: 'Swagger / OpenAPI' },
     ],
   },
   {
@@ -87,11 +86,10 @@ export const skillCategories: SkillCategory[] = [
     key: 'research',
     titleKey: 'skills.categories.research',
     skills: [
-      { name: 'Cyber Security' },
-      { name: 'Machine Learning' },
-      { name: 'Deep Learning' },
       { name: 'Post-Quantum Cryptography' },
       { name: 'Side-Channel Analysis' },
+      { name: 'Machine Learning' },
+      { name: 'Deep Learning' },
     ],
   },
 ];

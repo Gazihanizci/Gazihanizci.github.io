@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ExternalLink, X, ChevronRight, Tag } from 'lucide-react';
-import { GithubIcon } from '../components/ui/BrandIcons';
+import { X, ChevronRight, Tag } from 'lucide-react';
 import SectionHeading from '../components/ui/SectionHeading';
+import TiltCard from '../components/ui/TiltCard';
+import ProjectPreview from '../components/ui/ProjectPreview';
 import { projects, Project } from '../data/projects';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 
@@ -25,63 +26,67 @@ export default function Projects() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-50px' }}
               transition={{ duration: 0.5, delay: i * 0.1 }}
-              whileHover={reduced ? {} : { y: -6 }}
-              className="group relative flex flex-col overflow-hidden rounded-xl border border-white/10 bg-deep-navy/50 transition-all duration-300 hover:border-electric-cyan/40 hover:bg-deep-navy/80 hover:shadow-[0_12px_40px_-10px_rgba(0,229,255,0.22)]"
+              className="flex"
+              role="button"
+              tabIndex={0}
+              onClick={() => setSelected(project)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  setSelected(project);
+                }
+              }}
             >
-              <div className="relative h-52 overflow-hidden border-b border-white/10 bg-[#080B14]">
-                <img
-                  src={project.image}
-                  alt={t(project.titleKey)}
-                  loading="lazy"
-                  className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-110"
-                />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080B14]/90 via-transparent to-transparent" />
-                <div className="pointer-events-none absolute left-3 top-3 flex items-center gap-1.5 rounded-md border border-electric-cyan/30 bg-[#080B14]/80 px-2.5 py-1 backdrop-blur-md">
-                  <Tag size={10} className="text-electric-cyan" />
-                  <span className="font-mono text-[10px] font-semibold tracking-wider text-electric-cyan">
-                    {t(project.categoryKey)}
-                  </span>
-                </div>
-                <div className="pointer-events-none absolute right-3 top-3 h-3 w-3 border-r border-t border-electric-cyan/50 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-              </div>
-
-              <div className="flex flex-1 flex-col p-6">
-
-                <h3 className="mb-3 font-heading text-lg font-semibold text-soft-white">
-                  {t(project.titleKey)}
-                </h3>
-
-                <p className="mb-4 flex-1 text-sm leading-relaxed text-muted-gray">
-                  {t(project.descriptionKey)}
-                </p>
-
-                {project.noteKey && (
-                  <div className="mb-4 inline-flex self-start border border-neon-violet/20 bg-neon-violet/5 px-2 py-0.5 font-mono text-[10px] text-neon-violet">
-                    {t(project.noteKey)}
-                  </div>
-                )}
-
-                <div className="mb-5 flex flex-wrap gap-2">
-                  {project.technologies.map((tech) => (
-                    <span
-                      key={tech}
-                      className="border border-white/5 bg-white/[0.03] px-2 py-0.5 font-mono text-[10px] text-muted-gray"
-                    >
-                      {tech}
+              <TiltCard
+                cursorMode="project"
+                maxTilt={6}
+                className="group flex w-full cursor-pointer flex-col overflow-hidden rounded-xl border border-white/10 bg-deep-navy/50 backdrop-blur-sm transition-colors duration-300 hover:border-electric-cyan/40 hover:bg-deep-navy/80 hover:shadow-[0_12px_40px_-10px_rgba(0,229,255,0.22)]"
+              >
+                <div className="relative h-56 overflow-hidden border-b border-white/10">
+                  <ProjectPreview projectId={project.id} compact />
+                  <div className="pointer-events-none absolute left-3 top-3 z-20 flex items-center gap-1.5 rounded-md border border-electric-cyan/30 bg-void-black/80 px-2.5 py-1 backdrop-blur-md">
+                    <Tag size={10} className="text-electric-cyan" />
+                    <span className="font-mono text-[10px] font-semibold tracking-wider text-electric-cyan">
+                      {t(project.categoryKey)}
                     </span>
-                  ))}
+                  </div>
+                  <div className="pointer-events-none absolute right-3 top-3 z-20 h-3 w-3 border-r border-t border-electric-cyan/50 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
                 </div>
 
-                <div className="flex gap-3">
-                  <button
-                    onClick={() => setSelected(project)}
-                    className="flex items-center gap-1 font-mono text-xs text-electric-cyan transition-colors hover:text-soft-white"
-                  >
-                    {t('projects.viewDetails')}
-                    <ChevronRight size={12} />
-                  </button>
+                <div className="flex flex-1 flex-col p-6">
+                  <h3 className="mb-3 font-heading text-lg font-semibold text-soft-white">
+                    {t(project.titleKey)}
+                  </h3>
+
+                  <p className="mb-4 flex-1 text-sm leading-relaxed text-muted-gray">
+                    {t(project.descriptionKey)}
+                  </p>
+
+                  {project.noteKey && (
+                    <div className="mb-4 inline-flex self-start border border-neon-violet/20 bg-neon-violet/5 px-2 py-0.5 font-mono text-[10px] text-neon-violet">
+                      {t(project.noteKey)}
+                    </div>
+                  )}
+
+                  <div className="mb-5 flex flex-wrap gap-2">
+                    {project.technologies.map((tech) => (
+                      <span
+                        key={tech}
+                        className="border border-white/5 bg-white/[0.03] px-2 py-0.5 font-mono text-[10px] text-muted-gray"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+
+                  <div className="flex gap-3">
+                    <span className="flex items-center gap-1 font-mono text-xs text-electric-cyan transition-colors group-hover:text-soft-white">
+                      {t('projects.viewDetails')}
+                      <ChevronRight size={12} className="transition-transform group-hover:translate-x-0.5" />
+                    </span>
+                  </div>
                 </div>
-              </div>
+              </TiltCard>
             </motion.div>
           ))}
         </div>
@@ -111,12 +116,8 @@ export default function Projects() {
                 <X size={20} />
               </button>
 
-              <div className="mb-5 aspect-video w-full overflow-hidden rounded-lg border border-white/10 sm:mb-6">
-                <img
-                  src={selected.image}
-                  alt={t(selected.titleKey)}
-                  className="h-full w-full object-cover object-center"
-                />
+              <div className="mb-5 h-56 w-full overflow-hidden rounded-lg border border-white/10 sm:mb-6 sm:h-64">
+                <ProjectPreview projectId={selected.id} />
               </div>
 
               <div className="mb-2 flex items-center gap-2">
@@ -165,17 +166,6 @@ export default function Projects() {
                     </span>
                   ))}
                 </div>
-              </div>
-
-              <div className="flex flex-col gap-3 border-t border-white/5 pt-5 sm:flex-row sm:gap-4 sm:pt-6">
-                <span className="flex items-center gap-2 font-mono text-xs text-muted-gray">
-                  <GithubIcon size={14} />
-                  {t('projects.githubRepo')}: {t('projects.comingSoon')}
-                </span>
-                <span className="flex items-center gap-2 font-mono text-xs text-muted-gray">
-                  <ExternalLink size={14} />
-                  {t('projects.liveDemo')}: {t('projects.comingSoon')}
-                </span>
               </div>
             </motion.div>
           </motion.div>

@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { Server, Globe, Smartphone, Shield, Brain, Lightbulb } from 'lucide-react';
 import SectionHeading from '../components/ui/SectionHeading';
+import TiltCard from '../components/ui/TiltCard';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 
 const highlights = [
@@ -75,22 +76,27 @@ export default function About() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: '-50px' }}
                   transition={{ duration: 0.5, delay: i * 0.1 }}
-                  className={`group border p-5 transition-all hover:bg-white/[0.02] ${
-                    isCyan ? 'border-electric-cyan/10 hover:border-electric-cyan/25' : 'border-neon-violet/10 hover:border-neon-violet/25'
-                  }`}
                 >
-                  <Icon
-                    size={20}
-                    className={`mb-3 transition-transform group-hover:scale-110 ${
-                      isCyan ? 'text-electric-cyan' : 'text-neon-violet'
+                  <TiltCard
+                    cursorMode="hover"
+                    maxTilt={5}
+                    className={`group h-full rounded-lg border p-5 backdrop-blur-sm transition-colors hover:bg-white/[0.02] ${
+                      isCyan ? 'border-electric-cyan/10 hover:border-electric-cyan/25' : 'border-neon-violet/10 hover:border-neon-violet/25'
                     }`}
-                  />
-                  <h3 className="mb-1 font-heading text-sm font-semibold text-soft-white">
-                    {t(`about.highlights.${h.key}`)}
-                  </h3>
-                  <p className="text-xs leading-relaxed text-muted-gray">
-                    {t(`about.highlights.${h.key}Desc`)}
-                  </p>
+                  >
+                    <Icon
+                      size={20}
+                      className={`mb-3 transition-transform group-hover:scale-110 ${
+                        isCyan ? 'text-electric-cyan' : 'text-neon-violet'
+                      }`}
+                    />
+                    <h3 className="mb-1 font-heading text-sm font-semibold text-soft-white">
+                      {t(`about.highlights.${h.key}`)}
+                    </h3>
+                    <p className="text-xs leading-relaxed text-muted-gray">
+                      {t(`about.highlights.${h.key}Desc`)}
+                    </p>
+                  </TiltCard>
                 </motion.div>
               );
             })}

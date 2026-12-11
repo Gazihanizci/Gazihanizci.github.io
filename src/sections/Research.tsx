@@ -15,6 +15,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import SectionHeading from '../components/ui/SectionHeading';
+import TiltCard from '../components/ui/TiltCard';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 
 const researchAreas = [
@@ -59,33 +60,37 @@ export default function Research() {
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true, margin: '-50px' }}
                 transition={{ duration: 0.4, delay: i * 0.08 }}
-                whileHover={reduced ? {} : { scale: 1.03, y: -4 }}
-                className={`group relative cursor-default border p-6 transition-all ${
-                  isCyan
-                    ? 'border-electric-cyan/10 hover:border-electric-cyan/30 hover:bg-electric-cyan/[0.03]'
-                    : 'border-neon-violet/10 hover:border-neon-violet/30 hover:bg-neon-violet/[0.03]'
-                }`}
               >
-                <Icon
-                  size={24}
-                  className={`mb-4 transition-transform group-hover:scale-110 ${
-                    isCyan ? 'text-electric-cyan' : 'text-neon-violet'
-                  }`}
-                />
-                <h3 className="mb-1.5 font-heading text-sm font-semibold text-soft-white">
-                  {t(`research.areas.${area.key}.title`)}
-                </h3>
-                <p className="text-xs leading-relaxed text-muted-gray">
-                  {t(`research.areas.${area.key}.desc`)}
-                </p>
-
-                <div
-                  className={`absolute right-0 top-0 h-6 w-6 border-r border-t transition-colors ${
+                <TiltCard
+                  cursorMode="hover"
+                  maxTilt={5}
+                  className={`group relative h-full cursor-default rounded-lg border p-6 backdrop-blur-sm transition-colors ${
                     isCyan
-                      ? 'border-electric-cyan/0 group-hover:border-electric-cyan/30'
-                      : 'border-neon-violet/0 group-hover:border-neon-violet/30'
+                      ? 'border-electric-cyan/10 hover:border-electric-cyan/30 hover:bg-electric-cyan/[0.03]'
+                      : 'border-neon-violet/10 hover:border-neon-violet/30 hover:bg-neon-violet/[0.03]'
                   }`}
-                />
+                >
+                  <Icon
+                    size={24}
+                    className={`mb-4 transition-transform group-hover:scale-110 ${
+                      isCyan ? 'text-electric-cyan' : 'text-neon-violet'
+                    }`}
+                  />
+                  <h3 className="mb-1.5 font-heading text-sm font-semibold text-soft-white">
+                    {t(`research.areas.${area.key}.title`)}
+                  </h3>
+                  <p className="text-xs leading-relaxed text-muted-gray">
+                    {t(`research.areas.${area.key}.desc`)}
+                  </p>
+
+                  <div
+                    className={`absolute right-0 top-0 h-6 w-6 border-r border-t transition-colors ${
+                      isCyan
+                        ? 'border-electric-cyan/0 group-hover:border-electric-cyan/30'
+                        : 'border-neon-violet/0 group-hover:border-neon-violet/30'
+                    }`}
+                  />
+                </TiltCard>
               </motion.div>
             );
           })}

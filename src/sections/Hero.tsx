@@ -4,6 +4,8 @@ import { motion } from 'framer-motion';
 import { Download, ChevronDown } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from '../components/ui/BrandIcons';
 import GridBackground from '../components/ui/GridBackground';
+import CharReveal from '../components/ui/CharReveal';
+import MagneticButton from '../components/ui/MagneticButton';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 
 export default function Hero() {
@@ -84,8 +86,8 @@ export default function Hero() {
               variants={itemVariants}
               className="font-heading text-5xl font-bold leading-[0.94] tracking-tight text-soft-white sm:text-7xl md:text-8xl lg:text-9xl"
             >
-              <span className="block drop-shadow-[0_0_25px_rgba(255,255,255,0.08)]">{t('hero.firstName')}</span>
-              <span className="block text-gradient-cyan drop-shadow-[0_0_30px_rgba(0,229,255,0.2)]">{t('hero.lastName')}</span>
+              <CharReveal text={t('hero.firstName')} delay={0.3} className="block drop-shadow-[0_0_25px_rgba(255,255,255,0.08)]" />
+              <CharReveal text={t('hero.lastName')} delay={0.6} className="block text-gradient-cyan drop-shadow-[0_0_30px_rgba(0,229,255,0.2)]" />
             </motion.h1>
 
             <motion.div variants={itemVariants} className="mt-5 flex items-center gap-3 sm:mt-6">
@@ -104,38 +106,44 @@ export default function Hero() {
             </motion.p>
 
             <motion.div variants={itemVariants} className="mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:flex-wrap sm:gap-4">
-              <a
-                href="https://github.com/Gazihanizci"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center justify-center gap-2 border border-electric-cyan/30 bg-electric-cyan/5 px-5 py-3 font-mono text-sm text-electric-cyan transition-all hover:border-electric-cyan/60 hover:bg-electric-cyan/10 sm:px-6"
-              >
-                <GithubIcon size={16} />
-                {t('hero.github')}
-              </a>
-              <a
-                href="https://linkedin.com/in/gazihanizci/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center justify-center gap-2 border border-neon-violet/30 bg-neon-violet/5 px-5 py-3 font-mono text-sm text-neon-violet transition-all hover:border-neon-violet/60 hover:bg-neon-violet/10 sm:px-6"
-              >
-                <LinkedinIcon size={16} />
-                {t('hero.linkedin')}
-              </a>
-              <a
-                href={cvPath}
-                download={i18n.language === 'tr' ? 'Gazihan_Izci_CV_TR.pdf' : 'Gazihan_Izci_CV_EN.pdf'}
-                className="group flex items-center justify-center gap-2 border border-white/10 px-5 py-3 font-mono text-sm text-muted-gray transition-all hover:border-white/20 hover:text-soft-white sm:px-6"
-              >
-                <Download size={16} />
-                {t('hero.downloadCV')}
-              </a>
+              <MagneticButton>
+                <a
+                  href="https://github.com/Gazihanizci"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-center justify-center gap-2 border border-electric-cyan/30 bg-electric-cyan/5 px-5 py-3 font-mono text-sm text-electric-cyan backdrop-blur-sm transition-all hover:border-electric-cyan/60 hover:bg-electric-cyan/10 sm:px-6"
+                >
+                  <GithubIcon size={16} />
+                  {t('hero.github')}
+                </a>
+              </MagneticButton>
+              <MagneticButton>
+                <a
+                  href="https://linkedin.com/in/gazihanizci/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-center justify-center gap-2 border border-neon-violet/30 bg-neon-violet/5 px-5 py-3 font-mono text-sm text-neon-violet backdrop-blur-sm transition-all hover:border-neon-violet/60 hover:bg-neon-violet/10 sm:px-6"
+                >
+                  <LinkedinIcon size={16} />
+                  {t('hero.linkedin')}
+                </a>
+              </MagneticButton>
+              <MagneticButton>
+                <a
+                  href={cvPath}
+                  download={i18n.language === 'tr' ? 'Gazihan_Izci_CV_TR.pdf' : 'Gazihan_Izci_CV_EN.pdf'}
+                  className="group flex items-center justify-center gap-2 border border-white/10 px-5 py-3 font-mono text-sm text-muted-gray backdrop-blur-sm transition-all hover:border-white/20 hover:text-soft-white sm:px-6"
+                >
+                  <Download size={16} />
+                  {t('hero.downloadCV')}
+                </a>
+              </MagneticButton>
             </motion.div>
           </div>
 
           <motion.div
             variants={itemVariants}
-            className="hidden w-80 border border-white/10 bg-void-black/80 backdrop-blur-sm lg:block xl:w-96"
+            className="hidden w-80 border border-white/10 bg-void-black/80 backdrop-blur-md lg:block xl:w-96"
           >
             <div className="flex items-center gap-2 border-b border-white/5 px-4 py-3">
               <div className="h-2.5 w-2.5 rounded-full bg-red-500/60" />

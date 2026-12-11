@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Mail, Download, ArrowUpRight } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from '../components/ui/BrandIcons';
 import GridBackground from '../components/ui/GridBackground';
+import MagneticButton from '../components/ui/MagneticButton';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 
 export default function Contact() {
@@ -87,39 +88,42 @@ export default function Contact() {
           {links.map((link) => {
             const Icon = link.icon;
             return (
-              <a
-                key={link.key}
-                href={link.href}
-                target={link.key === 'email' ? undefined : '_blank'}
-                rel={link.key === 'email' ? undefined : 'noopener noreferrer'}
-                className="group flex items-center gap-3 border border-white/10 bg-white/[0.02] px-6 py-4 transition-all hover:border-electric-cyan/30 hover:bg-electric-cyan/5"
-              >
-                <Icon size={18} className="text-electric-cyan" />
-                <div className="flex-1">
-                  <div className="font-mono text-[10px] tracking-wider text-muted-gray">{link.label}</div>
-                  <div className="text-sm text-soft-white">{link.value}</div>
-                </div>
-                <ArrowUpRight
-                  size={14}
-                  className="text-muted-gray transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-electric-cyan"
-                />
-              </a>
+              <MagneticButton key={link.key}>
+                <a
+                  href={link.href}
+                  target={link.key === 'email' ? undefined : '_blank'}
+                  rel={link.key === 'email' ? undefined : 'noopener noreferrer'}
+                  className="group flex items-center gap-3 border border-white/10 bg-white/[0.02] px-6 py-4 backdrop-blur-sm transition-all hover:border-electric-cyan/30 hover:bg-electric-cyan/5"
+                >
+                  <Icon size={18} className="text-electric-cyan" />
+                  <div className="flex-1">
+                    <div className="font-mono text-[10px] tracking-wider text-muted-gray">{link.label}</div>
+                    <div className="text-sm text-soft-white">{link.value}</div>
+                  </div>
+                  <ArrowUpRight
+                    size={14}
+                    className="text-muted-gray transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-electric-cyan"
+                  />
+                </a>
+              </MagneticButton>
             );
           })}
 
-          <a
-            href={cvPath}
-            download={cvDownloadName}
-            className="group flex items-center gap-3 border border-electric-cyan/20 bg-electric-cyan/5 px-6 py-4 transition-all hover:border-electric-cyan/40 hover:bg-electric-cyan/10"
-          >
-            <Download size={18} className="text-electric-cyan" />
-            <div className="flex-1">
-              <div className="font-mono text-[10px] tracking-wider text-muted-gray">{t('contact.downloadCV')}</div>
-              <div className="text-sm font-semibold text-electric-cyan">
-                {t('contact.downloadCV')} (PDF)
+          <MagneticButton>
+            <a
+              href={cvPath}
+              download={cvDownloadName}
+              className="group flex items-center gap-3 border border-electric-cyan/20 bg-electric-cyan/5 px-6 py-4 backdrop-blur-sm transition-all hover:border-electric-cyan/40 hover:bg-electric-cyan/10"
+            >
+              <Download size={18} className="text-electric-cyan" />
+              <div className="flex-1">
+                <div className="font-mono text-[10px] tracking-wider text-muted-gray">{t('contact.downloadCV')}</div>
+                <div className="text-sm font-semibold text-electric-cyan">
+                  {t('contact.downloadCV')} (PDF)
+                </div>
               </div>
-            </div>
-          </a>
+            </a>
+          </MagneticButton>
         </motion.div>
       </div>
     </section>
