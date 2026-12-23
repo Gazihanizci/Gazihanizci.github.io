@@ -37,6 +37,7 @@ export default function ProjectsScene() {
   useEffect(() => () => connectionGeo.dispose(), [connectionGeo]);
 
   useFrame((state, delta) => {
+    if (scrollState.displayedRoom !== 2) return;
     const dt = Math.min(delta, 0.05);
     const t = state.clock.elapsedTime;
     const s = sectionScroll.current;

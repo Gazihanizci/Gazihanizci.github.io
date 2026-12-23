@@ -10,6 +10,9 @@
     "certificates": "Certificates",
     "contact": "Contact"
   },
+  "intro": {
+    "skip": "SKIP"
+  },
   "hero": {
     "badge": "COMPUTER ENGINEER",
     "firstName": "GAZİHAN",

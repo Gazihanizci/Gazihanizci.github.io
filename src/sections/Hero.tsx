@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { ArrowDownRight, Download } from 'lucide-react';
@@ -5,20 +6,36 @@ import { GithubIcon, LinkedinIcon } from '../components/ui/BrandIcons';
 import MagneticButton from '../components/ui/MagneticButton';
 import CharReveal from '../components/ui/CharReveal';
 import { useReducedMotion } from '../hooks/useReducedMotion';
+import { scrollState } from '../components/3d/scrollState';
 
 export default function Hero() {
   const { t, i18n } = useTranslation();
   const reduced = useReducedMotion();
+  const [heroReady, setHeroReady] = useState<boolean>(() => reduced || scrollState.introDone);
   const isTr = i18n.language === 'tr';
   const cvPath = isTr ? './cv/gazihan-izci-cv-tr.pdf' : './cv/gazihan-izci-cv-en.pdf';
   const cvDownloadName = isTr ? 'Gazihan_Izci_CV_TR.pdf' : 'Gazihan_Izci_CV_EN.pdf';
+
+  useEffect(() => {
+    if (reduced || scrollState.introDone) {
+      setHeroReady(true);
+      return;
+    }
+    const onHandoff = () => setHeroReady(true);
+    window.addEventListener('portfolio-intro-handoff', onHandoff, { once: true });
+    const fallbackTimer = window.setTimeout(() => setHeroReady(true), 4600);
+    return () => {
+      window.removeEventListener('portfolio-intro-handoff', onHandoff);
+      window.clearTimeout(fallbackTimer);
+    };
+  }, [reduced]);
 
   const reveal = (delay: number) =>
     reduced
       ? {}
       : {
           initial: { opacity: 0, y: 18 },
-          animate: { opacity: 1, y: 0 },
+          animate: heroReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 },
           transition: { duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] as const },
         };
 
@@ -60,12 +77,20 @@ export default function Hero() {
             </motion.div>
 
             <h1 className="font-display text-[clamp(3.2rem,8.5vw,7.5rem)] font-bold leading-[0.88] tracking-[-0.03em] text-[#F1F1EF]">
-              <CharReveal text={t('hero.firstName')} delay={0.15} className="block" />
-              <CharReveal
-                text={t('hero.lastName')}
-                delay={0.42}
-                className="block text-metallic sm:pl-10 lg:pl-16"
-              />
+              {heroReady ? (
+                <>
+                  <CharReveal text={t('hero.firstName')} delay={0.08} className="block" />
+                  <CharReveal
+                    text={t('hero.lastName')}
+                    delay={0.28}
+                    className="block text-metallic sm:pl-10 lg:pl-16"
+                  />
+                </>
+              ) : (
+                <span className="opacity-0 select-none" aria-hidden="true">
+                  {t('hero.firstName')}
+                </span>
+              )}
             </h1>
 
             <motion.p

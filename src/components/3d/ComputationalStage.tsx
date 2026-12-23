@@ -1,6 +1,6 @@
 import { Component, Suspense, type MutableRefObject, type ReactNode, useEffect, useRef, useState } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
-import { Environment, Lightformer } from '@react-three/drei';
+import { Environment, Lightformer, View } from '@react-three/drei';
 import * as THREE from 'three';
 import { scrollState } from './scrollState';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
@@ -15,6 +15,11 @@ import ResearchScene from './scenes/ResearchScene';
 import CommunityScene from './scenes/CommunityScene';
 import CertificatesScene from './scenes/CertificatesScene';
 import ContactScene from './scenes/ContactScene';
+
+type TransitionPhase = 'steady' | 'exiting' | 'entering';
+
+const EXIT_DURATION = 0.18;  // 180 ms (within 150-250 ms budget)
+const ENTER_DURATION = 0.24; // 240 ms (within 200-300 ms budget)
 
 class WebGLErrorBoundary extends Component<
   { children: ReactNode; fallback: ReactNode },
@@ -31,11 +36,13 @@ class WebGLErrorBoundary extends Component<
 
 function SceneRoom({
   index,
-  continuousRoomRef,
+  phaseRef,
+  progressRef,
   children,
 }: {
   index: number;
-  continuousRoomRef: MutableRefObject<number>;
+  phaseRef: MutableRefObject<TransitionPhase>;
+  progressRef: MutableRefObject<number>;
   children: ReactNode;
 }) {
   const groupRef = useRef<THREE.Group>(null);
@@ -44,79 +51,128 @@ function SceneRoom({
     const grp = groupRef.current;
     if (!grp) return;
 
-    const diff = index - continuousRoomRef.current;
-    const absDiff = Math.abs(diff);
-
-    // Pause visibility when well outside transition range; resume immediately when scrolled back
-    if (absDiff >= 0.98) {
+    // Only one background 3D scene may ever be visible at a time (no two-scene overlap)
+    if (scrollState.displayedRoom !== index) {
       grp.visible = false;
       return;
     }
 
     grp.visible = true;
-    const weight = 1 - absDiff;
-    const smoothWeight = THREE.MathUtils.smoothstep(weight, 0, 1);
+    const p = phaseRef.current === 'steady' ? 1 : progressRef.current;
+    const eased = THREE.MathUtils.smoothstep(p, 0, 1);
 
-    grp.position.z = -absDiff * 5.2;
-    grp.position.y = -diff * 1.35;
-    grp.scale.setScalar(0.45 + 0.55 * smoothWeight);
+    grp.scale.setScalar(0.74 + 0.26 * eased);
+    grp.position.z = (1 - eased) * -2.4;
+    grp.position.y = (1 - eased) * (phaseRef.current === 'exiting' ? 0.35 : -0.35);
   });
 
   return <group ref={groupRef}>{children}</group>;
 }
 
-function StageDirector() {
-  const continuousRoomRef = useRef<number>(syncActiveSection().index);
+function MainStageRenderer() {
+  // Explicit priority 1 render pass so Drei <View index={2}> never suppresses the main 3D background
+  useFrame((state) => {
+    state.gl.setScissorTest(false);
+    state.gl.setViewport(0, 0, state.size.width, state.size.height);
+    state.gl.render(state.scene, state.camera);
+  }, 1);
+
+  return null;
+}
+
+function StageDirector({ fogRef }: { fogRef: MutableRefObject<THREE.FogExp2 | null> }) {
+  const initialIdx = syncActiveSection().index;
+  scrollState.displayedRoom = initialIdx;
+
+  const phaseRef = useRef<TransitionPhase>('steady');
+  const progressRef = useRef<number>(1);
 
   useFrame((state, delta) => {
-    const dt = Math.min(delta, 0.05);
-    const targetRoom = scrollState.activeRoom;
-    const dampFactor = 1 - Math.exp(-dt * 6.5);
-    continuousRoomRef.current += (targetRoom - continuousRoomRef.current) * dampFactor;
+    // Sync active section deterministically every frame across scroll down, scroll up, jump & reload
+    syncActiveSection();
 
-    // Snap very close values to stabilize visibility checks
-    if (Math.abs(targetRoom - continuousRoomRef.current) < 0.002) {
-      continuousRoomRef.current = targetRoom;
+    const dt = Math.min(delta, 0.05);
+    const targetIdx = scrollState.activeRoom;
+    const currentIdx = scrollState.displayedRoom;
+
+    if (targetIdx !== currentIdx) {
+      // On rapid multi-section jumps or mid-entrance switches, cancel previous animation cleanly & jump straight to latest room
+      if (
+        (phaseRef.current === 'entering' && progressRef.current < 0.35) ||
+        Math.abs(targetIdx - currentIdx) > 1
+      ) {
+        scrollState.displayedRoom = targetIdx;
+        phaseRef.current = 'entering';
+        progressRef.current = 0;
+      } else if (phaseRef.current !== 'exiting') {
+        phaseRef.current = 'exiting';
+      }
+    } else if (phaseRef.current === 'exiting') {
+      // User reversed direction back to current section mid-close: resume entrance smoothly
+      phaseRef.current = 'entering';
     }
 
-    // Subtle cinematic camera parallax & scroll reactivity across rooms
-    const targetCamX = scrollState.mouseX * 0.42;
-    const targetCamY = -scrollState.mouseY * 0.24 + 0.08;
-    const targetCamZ = 7.8 - Math.sin(scrollState.activeSectionProgress * Math.PI) * 0.35;
+    if (phaseRef.current === 'exiting') {
+      progressRef.current = Math.max(0, progressRef.current - dt / EXIT_DURATION);
+      if (progressRef.current <= 0) {
+        // Old scene is completely closed; immediately activate latest active section (never queue stale rooms)
+        scrollState.displayedRoom = scrollState.activeRoom;
+        phaseRef.current = 'entering';
+        progressRef.current = 0;
+      }
+    } else if (phaseRef.current === 'entering') {
+      progressRef.current = Math.min(1, progressRef.current + dt / ENTER_DURATION);
+      if (progressRef.current >= 1) {
+        phaseRef.current = 'steady';
+        progressRef.current = 1;
+      }
+    }
 
-    state.camera.position.x += (targetCamX - state.camera.position.x) * 0.05;
-    state.camera.position.y += (targetCamY - state.camera.position.y) * 0.05;
-    state.camera.position.z += (targetCamZ - state.camera.position.z) * 0.05;
+    // Smooth atmospheric depth fade during single-scene exit/enter (zero black screen flash)
+    if (fogRef.current) {
+      const p = phaseRef.current === 'steady' ? 1 : progressRef.current;
+      const eased = THREE.MathUtils.smoothstep(p, 0, 1);
+      fogRef.current.density = THREE.MathUtils.lerp(0.135, 0.024, eased);
+    }
+
+    // Continuous 3D camera parallax & scroll depth
+    const targetCamX = scrollState.mouseX * 0.44;
+    const targetCamY = -scrollState.mouseY * 0.26 + 0.1;
+    const targetCamZ = 7.8 - Math.sin(scrollState.activeSectionProgress * Math.PI) * 0.38;
+
+    state.camera.position.x += (targetCamX - state.camera.position.x) * 0.06;
+    state.camera.position.y += (targetCamY - state.camera.position.y) * 0.06;
+    state.camera.position.z += (targetCamZ - state.camera.position.z) * 0.06;
     state.camera.lookAt(0, 0, 0);
   });
 
   return (
     <>
-      <SceneRoom index={0} continuousRoomRef={continuousRoomRef}>
+      <SceneRoom index={0} phaseRef={phaseRef} progressRef={progressRef}>
         <HeroScene />
       </SceneRoom>
-      <SceneRoom index={1} continuousRoomRef={continuousRoomRef}>
+      <SceneRoom index={1} phaseRef={phaseRef} progressRef={progressRef}>
         <AboutScene />
       </SceneRoom>
-      <SceneRoom index={2} continuousRoomRef={continuousRoomRef}>
+      <SceneRoom index={2} phaseRef={phaseRef} progressRef={progressRef}>
         <ProjectsScene />
       </SceneRoom>
-      <SceneRoom index={3} continuousRoomRef={continuousRoomRef}>
+      <SceneRoom index={3} phaseRef={phaseRef} progressRef={progressRef}>
         <SkillsScene />
       </SceneRoom>
-      <SceneRoom index={4} continuousRoomRef={continuousRoomRef}>
+      <SceneRoom index={4} phaseRef={phaseRef} progressRef={progressRef}>
         <ExperienceScene />
       </SceneRoom>
-      <SceneRoom index={5} continuousRoomRef={continuousRoomRef}>
+      <SceneRoom index={5} phaseRef={phaseRef} progressRef={progressRef}>
         <ResearchScene />
       </SceneRoom>
-      <SceneRoom index={6} continuousRoomRef={continuousRoomRef}>
+      <SceneRoom index={6} phaseRef={phaseRef} progressRef={progressRef}>
         <CommunityScene />
       </SceneRoom>
-      <SceneRoom index={7} continuousRoomRef={continuousRoomRef}>
+      <SceneRoom index={7} phaseRef={phaseRef} progressRef={progressRef}>
         <CertificatesScene />
       </SceneRoom>
-      <SceneRoom index={8} continuousRoomRef={continuousRoomRef}>
+      <SceneRoom index={8} phaseRef={phaseRef} progressRef={progressRef}>
         <ContactScene />
       </SceneRoom>
     </>
@@ -128,6 +184,7 @@ export default function ComputationalStage() {
   const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
   const [hidden, setHidden] = useState(false);
   const [contextLost, setContextLost] = useState(false);
+  const fogRef = useRef<THREE.FogExp2 | null>(null);
 
   useEffect(() => {
     const onVis = () => setHidden(document.hidden);
@@ -147,11 +204,11 @@ export default function ComputationalStage() {
   }
 
   return (
-    <div className="pointer-events-none fixed inset-0 z-0" aria-hidden="true">
+    <div className="pointer-events-none fixed inset-0 z-0 h-[100dvh] w-full" aria-hidden="true">
       <WebGLErrorBoundary fallback={fallback}>
         <Suspense fallback={fallback}>
           <Canvas
-            dpr={isMobile ? [1, 1.35] : [1, 1.85]}
+            dpr={isMobile ? [1, 1.3] : [1, 1.75]}
             frameloop={hidden ? 'never' : 'always'}
             camera={{ position: [0, 0.08, 7.8], fov: 44, near: 0.1, far: 80 }}
             gl={{
@@ -161,14 +218,17 @@ export default function ComputationalStage() {
             }}
             onCreated={({ gl }) => {
               gl.toneMapping = THREE.ACESFilmicToneMapping;
-              gl.toneMappingExposure = 1.15;
+              gl.toneMappingExposure = 1.18;
               gl.domElement.addEventListener('webglcontextlost', (e) => {
                 e.preventDefault();
                 setContextLost(true);
               });
+              gl.domElement.addEventListener('webglcontextrestored', () => {
+                setContextLost(false);
+              });
             }}
           >
-            <fogExp2 attach="fog" args={['#050505', 0.042]} />
+            <fogExp2 ref={fogRef} attach="fog" args={['#050505', 0.024]} />
             <ambientLight intensity={0.44} color="#181b20" />
             <directionalLight position={[6, 8, 6]} intensity={2.7} color="#F1F1EF" />
             <directionalLight position={[-6, -3, -4]} intensity={1.4} color="#9BA2AA" />
@@ -184,7 +244,9 @@ export default function ComputationalStage() {
               </group>
             </Environment>
 
-            <StageDirector />
+            <StageDirector fogRef={fogRef} />
+            <MainStageRenderer />
+            <View.Port />
           </Canvas>
         </Suspense>
       </WebGLErrorBoundary>

@@ -42,6 +42,7 @@ export default function ResearchScene() {
   useEffect(() => () => waveGeo.dispose(), [waveGeo]);
 
   useFrame((state, delta) => {
+    if (scrollState.displayedRoom !== 5) return;
     const dt = Math.min(delta, 0.05);
     const t = state.clock.elapsedTime;
     const s = sectionScroll.current;

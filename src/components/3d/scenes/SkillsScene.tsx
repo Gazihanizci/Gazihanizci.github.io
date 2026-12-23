@@ -103,6 +103,7 @@ export default function SkillsScene() {
   const dummy = useMemo(() => new THREE.Object3D(), []);
 
   useFrame((state, delta) => {
+    if (scrollState.displayedRoom !== 3) return;
     const dt = Math.min(delta, 0.05);
     const t = state.clock.elapsedTime;
     const s = sectionScroll.current;

@@ -46,6 +46,7 @@ export default function CommunityScene() {
   useEffect(() => () => dynamicLineGeo.dispose(), [dynamicLineGeo]);
 
   useFrame((state, delta) => {
+    if (scrollState.displayedRoom !== 6) return;
     const dt = Math.min(delta, 0.05);
     const t = state.clock.elapsedTime;
     const s = sectionScroll.current;

@@ -1,6 +1,7 @@
 export const scrollState = {
   progress: 0,
   activeRoom: 0,
+  displayedRoom: 0,
   activeSectionId: 'hero',
   activeSectionProgress: 0,
   mouseX: 0,

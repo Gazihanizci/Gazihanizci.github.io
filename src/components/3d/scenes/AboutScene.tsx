@@ -47,6 +47,7 @@ export default function AboutScene() {
   useEffect(() => () => arcGeo.dispose(), [arcGeo]);
 
   useFrame((state, delta) => {
+    if (scrollState.displayedRoom !== 1) return;
     const dt = Math.min(delta, 0.05);
     const t = state.clock.elapsedTime;
     const s = sectionScroll.current;

@@ -1,6 +1,6 @@
 import { Component, Suspense, type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
-import { Environment, Lightformer } from '@react-three/drei';
+import { Environment, Lightformer, PerspectiveCamera, View } from '@react-three/drei';
 import * as THREE from 'three';
 import ProjectSchematic from '../ui/ProjectSchematic';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
@@ -711,8 +711,24 @@ function Tfdb3D({ detail }: { detail: boolean }) {
 }
 
 /* ============================================================================
-   SHARED CANVAS WRAPPER FOR BOTH PROJECT CARDS & EXPANDED DETAIL STAGE
+   PER-CARD SHARED VIEWPORT (SINGLE PERSISTENT WEBGL CONTEXT IN COMPUTATIONALSTAGE)
    ============================================================================ */
+function ScissoredCardBackdrop() {
+  return (
+    <mesh
+      position={[0, 0, -9]}
+      renderOrder={-100}
+      frustumCulled={false}
+      onBeforeRender={(gl) => {
+        gl.clearDepth();
+      }}
+    >
+      <planeGeometry args={[40, 30]} />
+      <meshBasicMaterial color="#07090D" depthTest={false} depthWrite={false} />
+    </mesh>
+  );
+}
+
 export function ProjectCardVisual({
   projectId,
   paused = false,
@@ -720,73 +736,30 @@ export function ProjectCardVisual({
   projectId: string;
   paused?: boolean;
 }) {
-  const hostRef = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
-  const [inView, setInView] = useState(false);
-  const [hidden, setHidden] = useState(false);
-  const [contextLost, setContextLost] = useState(false);
 
-  useEffect(() => {
-    const el = hostRef.current;
-    if (!el) return;
-
-    const obs = new IntersectionObserver(
-      (entries) => setInView(Boolean(entries[0]?.isIntersecting)),
-      { rootMargin: '80px 0px', threshold: 0.01 }
-    );
-    obs.observe(el);
-
-    const onVis = () => setHidden(document.hidden);
-    document.addEventListener('visibilitychange', onVis);
-
-    return () => {
-      obs.disconnect();
-      document.removeEventListener('visibilitychange', onVis);
-    };
-  }, []);
-
-  const fallback = <ProjectSchematic projectId={projectId} />;
-
-  if (reduced || contextLost) {
-    return <div ref={hostRef} className="h-full w-full">{fallback}</div>;
+  if (reduced) {
+    return <ProjectSchematic projectId={projectId} />;
   }
 
   return (
-    <div ref={hostRef} className="relative h-full w-full bg-[#07080B]">
+    <div className="relative h-full w-full bg-transparent">
       <div className="computational-grid pointer-events-none absolute inset-0 opacity-45" aria-hidden="true" />
-      {inView ? (
-        <VisualErrorBoundary fallback={fallback}>
-          <Suspense fallback={fallback}>
-            <Canvas
-              dpr={[1, 1.3]}
-              frameloop={hidden || paused ? 'never' : 'always'}
-              camera={{ position: [0, 0.45, 5.5], fov: 44 }}
-              gl={{ antialias: true, powerPreference: 'high-performance', alpha: true }}
-              onCreated={({ gl }) => {
-                gl.toneMapping = THREE.ACESFilmicToneMapping;
-                gl.toneMappingExposure = 1.15;
-                gl.domElement.addEventListener('webglcontextlost', (e) => {
-                  e.preventDefault();
-                  setContextLost(true);
-                });
-              }}
-            >
-              <ambientLight intensity={0.6} color="#1a1d22" />
-              <directionalLight position={[5, 6, 5]} intensity={2.6} color="#F1F1EF" />
-              <directionalLight position={[-5, -2, -4]} intensity={1.3} color="#B8BDC3" />
-              <pointLight position={[2.2, 2.0, 3.2]} intensity={2.0} color="#FF641F" />
-              {projectId === 'workflow' && <Workflow3D detail={false} />}
-              {projectId === 'fintech' && <Fintech3D detail={false} />}
-              {projectId === 'cybersecurity' && <Cyber3D detail={false} />}
-              {projectId === 'quantum' && <Quantum3D detail={false} />}
-              {projectId === 'procurement' && <Procurement3D detail={false} />}
-              {projectId === 'tfdb' && <Tfdb3D detail={false} />}
-            </Canvas>
-          </Suspense>
-        </VisualErrorBoundary>
-      ) : (
-        fallback
-      )}
+      <View visible={!paused} index={2} className="relative h-full w-full">
+        <ScissoredCardBackdrop />
+        <PerspectiveCamera makeDefault position={[0, 0.45, 5.5]} fov={44} />
+        <hemisphereLight args={['#F1F1EF', '#25292D', 1.75]} />
+        <ambientLight intensity={0.9} color="#2B3038" />
+        <directionalLight position={[5, 6, 5]} intensity={3.2} color="#F1F1EF" />
+        <directionalLight position={[-5, -2, 4]} intensity={1.8} color="#C6CBD1" />
+        <pointLight position={[2.2, 2.0, 3.2]} intensity={2.6} color="#FF641F" />
+        {projectId === 'workflow' && <Workflow3D detail={false} />}
+        {projectId === 'fintech' && <Fintech3D detail={false} />}
+        {projectId === 'cybersecurity' && <Cyber3D detail={false} />}
+        {projectId === 'quantum' && <Quantum3D detail={false} />}
+        {projectId === 'procurement' && <Procurement3D detail={false} />}
+        {projectId === 'tfdb' && <Tfdb3D detail={false} />}
+      </View>
     </div>
   );
 }
@@ -816,6 +789,9 @@ export default function ProjectDetailVisual({ projectId }: { projectId: string }
               gl.domElement.addEventListener('webglcontextlost', (e) => {
                 e.preventDefault();
                 setContextLost(true);
+              });
+              gl.domElement.addEventListener('webglcontextrestored', () => {
+                setContextLost(false);
               });
             }}
           >

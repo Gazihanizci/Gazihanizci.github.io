@@ -16,6 +16,7 @@ export default function CertificatesScene() {
   const sweepLightRef = useRef<THREE.PointLight>(null);
 
   useFrame((state, delta) => {
+    if (scrollState.displayedRoom !== 7) return;
     const dt = Math.min(delta, 0.05);
     const t = state.clock.elapsedTime;
     const s = sectionScroll.current;

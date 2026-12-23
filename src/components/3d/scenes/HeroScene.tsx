@@ -92,6 +92,7 @@ export default function HeroScene() {
   const membraneRef = useRef<THREE.Mesh>(null);
   const haloRef = useRef<THREE.Mesh>(null);
   const shardsRef = useRef<THREE.Group>(null);
+  const emergeRef = useRef(scrollState.introDone ? 1 : 0);
 
   const { geo: ribbonGeo, basePositions } = useMemo(
     () => createParametricRibbon(isMobile ? 64 : 124, isMobile ? 18 : 34),
@@ -133,6 +134,7 @@ export default function HeroScene() {
   }, [ribbonGeo, tubeGeoA, tubeGeoB, energyMatA, energyMatB]);
 
   useFrame((state, delta) => {
+    if (scrollState.displayedRoom !== 0) return;
     const dt = Math.min(delta, 0.05);
     const t = state.clock.elapsedTime;
     const s = sectionScroll.current;
@@ -140,6 +142,10 @@ export default function HeroScene() {
     energyMatB.uniforms.uTime.value = t + 2.0;
 
     if (groupRef.current) {
+      const targetEmerge = scrollState.introDone ? 1 : 0.2;
+      emergeRef.current += (targetEmerge - emergeRef.current) * Math.min(1, dt * 4.2);
+      const baseScale = isMobile ? 0.68 : 1;
+      groupRef.current.scale.setScalar(baseScale * (0.72 + 0.28 * emergeRef.current));
       groupRef.current.rotation.y += (scrollState.mouseX * 0.32 + (s - 0.5) * 0.45 - groupRef.current.rotation.y) * 0.05;
       groupRef.current.rotation.x += (-scrollState.mouseY * 0.18 - groupRef.current.rotation.x) * 0.05;
       groupRef.current.position.y = Math.sin(t * 0.55) * 0.08 + (s - 0.5) * 0.6;

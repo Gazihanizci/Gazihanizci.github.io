@@ -1,18 +1,13 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence, LayoutGroup } from 'framer-motion';
 import { ArrowUpRight, ChevronRight, X } from 'lucide-react';
 import SectionHeader from '../components/ui/SectionHeader';
-import ProjectSchematic from '../components/ui/ProjectSchematic';
 import TiltCard from '../components/ui/TiltCard';
+import ProjectDetailVisual, { ProjectCardVisual } from '../components/3d/ProjectDetailVisual';
 import { projects, Project } from '../data/projects';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import { lockBackgroundScroll, unlockBackgroundScroll } from '../hooks/scrollControl';
-
-const ProjectDetailVisual = lazy(() => import('../components/3d/ProjectDetailVisual'));
-const ProjectCardVisual = lazy(() =>
-  import('../components/3d/ProjectDetailVisual').then((m) => ({ default: m.ProjectCardVisual }))
-);
 
 export default function Projects() {
   const { t } = useTranslation();
@@ -79,24 +74,24 @@ export default function Projects() {
                     reduced
                       ? {}
                       : {
-                          opacity: 0,
-                          y: 36,
-                          x: idx % 2 === 0 ? -36 : 36,
-                          rotateY: idx % 2 === 0 ? -10 : 10,
-                          rotateX: 8,
-                        }
+                        opacity: 0,
+                        y: 36,
+                        x: idx % 2 === 0 ? -36 : 36,
+                        rotateY: idx % 2 === 0 ? -10 : 10,
+                        rotateX: 8,
+                      }
                   }
                   whileInView={{ opacity: 1, y: 0, x: 0, rotateY: 0, rotateX: 0 }}
                   animate={
                     isDimmed && !reduced
-                      ? { scale: 0.94, opacity: 0.3, filter: 'blur(2px)' }
-                      : { scale: 1, opacity: 1, filter: 'blur(0px)' }
+                      ? { scale: 0.94, z: -60, opacity: 0.35 }
+                      : { scale: 1, z: 0, opacity: 1 }
                   }
                   viewport={{ once: true, margin: '-60px' }}
                   transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
                   style={{ transformStyle: 'preserve-3d' }}
                 >
-                  <TiltCard cursorMode="project" maxTilt={5} scrollDepth={false}>
+                  <TiltCard cursorMode="project" maxTilt={5} scrollDepth={true}>
                     <motion.div
                       layoutId={reduced ? undefined : `project-shell-${project.id}`}
                       role="button"
@@ -108,7 +103,7 @@ export default function Projects() {
                           setSelected(project);
                         }
                       }}
-                      className="metal-panel metal-sweep group relative grid w-full cursor-pointer overflow-hidden transition-all duration-300 hover:border-[#FF641F]/70 hover:shadow-[0_24px_60px_-18px_rgba(255,100,31,0.22)] lg:grid-cols-12"
+                      className="metal-sweep group relative grid w-full cursor-pointer border border-[#363B43]/85 bg-transparent transition-all duration-300 hover:border-[#FF641F]/70 hover:shadow-[0_24px_60px_-18px_rgba(255,100,31,0.22)] lg:grid-cols-12"
                     >
                       <span
                         aria-hidden="true"
@@ -120,19 +115,16 @@ export default function Projects() {
                       />
 
                       <div
-                        className={`relative h-64 border-b border-[#25292D] lg:col-span-6 lg:h-auto lg:min-h-[330px] lg:border-b-0 ${
-                          idx % 2 === 1 ? 'lg:order-2 lg:border-l' : 'lg:border-r'
-                        }`}
+                        className={`relative h-64 border-b border-[#25292D] bg-transparent lg:col-span-6 lg:h-auto lg:min-h-[330px] lg:border-b-0 ${idx % 2 === 1 ? 'lg:order-2 lg:border-l' : 'lg:border-r'
+                          }`}
                       >
-                        <Suspense fallback={<ProjectSchematic projectId={project.id} />}>
-                          <ProjectCardVisual projectId={project.id} paused={selected !== null} />
-                        </Suspense>
-                        <div className="pointer-events-none absolute left-4 top-4 border border-[#363B43] bg-[#050505]/95 px-2.5 py-1 font-mono text-[11px] tracking-[0.18em] text-[#FF641F]">
+                        <ProjectCardVisual projectId={project.id} paused={selected !== null} />
+                        <div className="pointer-events-none absolute left-4 top-4 z-20 border border-[#363B43] bg-[#050505]/95 px-2.5 py-1 font-mono text-[11px] tracking-[0.18em] text-[#FF641F]">
                           {t('projects.featuredLabel')}
                         </div>
                       </div>
 
-                      <div className="flex flex-col justify-between p-7 sm:p-10 lg:col-span-6">
+                      <div className="metal-panel flex flex-col justify-between border-0 p-7 sm:p-10 lg:col-span-6">
                         <div>
                           <div className="mb-3 font-mono text-[11px] tracking-[0.2em] text-[#C6CBD1] uppercase">
                             {t(project.categoryKey)}
@@ -183,24 +175,24 @@ export default function Projects() {
                     reduced
                       ? {}
                       : {
-                          opacity: 0,
-                          y: 32,
-                          x: idx % 2 === 0 ? -24 : 24,
-                          rotateX: 12,
-                          rotateY: idx % 2 === 0 ? -8 : 8,
-                        }
+                        opacity: 0,
+                        y: 32,
+                        x: idx % 2 === 0 ? -24 : 24,
+                        rotateX: 12,
+                        rotateY: idx % 2 === 0 ? -8 : 8,
+                      }
                   }
                   whileInView={{ opacity: 1, y: 0, x: 0, rotateX: 0, rotateY: 0 }}
                   animate={
                     isDimmed && !reduced
-                      ? { scale: 0.94, opacity: 0.3, filter: 'blur(2px)' }
-                      : { scale: 1, opacity: 1, filter: 'blur(0px)' }
+                      ? { scale: 0.94, z: -60, opacity: 0.35 }
+                      : { scale: 1, z: 0, opacity: 1 }
                   }
                   viewport={{ once: true, margin: '-50px' }}
                   transition={{ duration: 0.58, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
                   style={{ transformStyle: 'preserve-3d' }}
                 >
-                  <TiltCard cursorMode="project" maxTilt={6} scrollDepth={false}>
+                  <TiltCard cursorMode="project" maxTilt={6} scrollDepth={true}>
                     <motion.div
                       layoutId={reduced ? undefined : `project-shell-${project.id}`}
                       role="button"
@@ -212,7 +204,7 @@ export default function Projects() {
                           setSelected(project);
                         }
                       }}
-                      className="metal-panel metal-sweep group relative flex h-full w-full cursor-pointer flex-col overflow-hidden transition-all duration-300 hover:border-[#FF641F]/70 hover:shadow-[0_22px_52px_-16px_rgba(255,100,31,0.2)]"
+                      className="metal-sweep group relative flex h-full w-full cursor-pointer flex-col border border-[#363B43]/85 bg-transparent transition-all duration-300 hover:border-[#FF641F]/70 hover:shadow-[0_22px_52px_-16px_rgba(255,100,31,0.2)]"
                     >
                       <span
                         aria-hidden="true"
@@ -223,18 +215,16 @@ export default function Projects() {
                         className="pointer-events-none absolute bottom-0 right-0 z-20 h-[2px] w-0 bg-gradient-to-l from-[#FF641F] via-[#C84412] to-transparent transition-all duration-500 group-hover:w-full"
                       />
 
-                      <div className="relative h-56 border-b border-[#25292D]">
-                        <Suspense fallback={<ProjectSchematic projectId={project.id} />}>
-                          <ProjectCardVisual projectId={project.id} paused={selected !== null} />
-                        </Suspense>
+                      <div className="relative h-56 border-b border-[#25292D] bg-transparent">
+                        <ProjectCardVisual projectId={project.id} paused={selected !== null} />
                         {project.noteKey && (
-                          <div className="pointer-events-none absolute right-4 top-4 border border-[#FF641F]/60 bg-[#050505]/95 px-2.5 py-0.5 font-mono text-[11px] text-[#FF641F]">
+                          <div className="pointer-events-none absolute right-4 top-4 z-20 border border-[#FF641F]/60 bg-[#050505]/95 px-2.5 py-0.5 font-mono text-[11px] text-[#FF641F]">
                             {t(project.noteKey)}
                           </div>
                         )}
                       </div>
 
-                      <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
+                      <div className="metal-panel flex flex-1 flex-col justify-between border-0 p-6 sm:p-7">
                         <div>
                           <div className="mb-2 font-mono text-[11px] tracking-[0.18em] text-[#B8BDC3] uppercase">
                             {t(project.categoryKey)}
@@ -333,9 +323,7 @@ export default function Projects() {
                 >
                   {/* Large Project-Specific Real-Time 3D Architectural Stage */}
                   <div className="relative mb-7 h-72 w-full overflow-hidden border border-[#363B43] bg-[#050505] sm:h-96">
-                    <Suspense fallback={<ProjectSchematic projectId={selected.id} />}>
-                      <ProjectDetailVisual projectId={selected.id} />
-                    </Suspense>
+                    <ProjectDetailVisual projectId={selected.id} />
                     <div className="pointer-events-none absolute bottom-3 left-4 border border-[#363B43] bg-[#050505]/92 px-3 py-1 font-mono text-[11px] tracking-[0.16em] text-[#FF641F] uppercase">
                       {t('projects.detailVisualLabel')} · {t(selected.categoryKey)}
                     </div>

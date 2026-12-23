@@ -10,6 +10,9 @@
     "certificates": "Sertifikalar",
     "contact": "İletişim"
   },
+  "intro": {
+    "skip": "ATLA"
+  },
   "hero": {
     "badge": "BİLGİSAYAR MÜHENDİSİ",
     "firstName": "GAZİHAN",
