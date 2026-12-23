@@ -4,9 +4,10 @@
     "about": "Hakkımda",
     "projects": "Projeler",
     "skills": "Yetenekler",
-    "experience": "Kariyer",
+    "experience": "Deneyim",
     "research": "Araştırma",
     "community": "Topluluk",
+    "certificates": "Sertifikalar",
     "contact": "İletişim"
   },
   "hero": {
@@ -14,8 +15,13 @@
     "firstName": "GAZİHAN",
     "lastName": "İZCİ",
     "title": "Java Backend Developer",
-    "subtitle": "Software Engineer",
+    "subtitle": "Yazılım Mimarisi · Siber Güvenlik",
     "description": "Java ve Spring Boot ile ölçeklenebilir backend mimarileri tasarlıyor; güvenli API'ler, kurumsal iş akışı sistemleri ve siber güvenlik odaklı mühendislik çözümleri geliştiriyorum.",
+    "explore": "BENİ TANIMAYA DEVAM ET",
+    "eyebrow": "BİLGİSAYAR MÜHENDİSLİĞİ · JAVA BACKEND MİMARİSİ",
+    "locationLabel": "YAZILIM MÜHENDİSLİĞİ & GÜVENLİK",
+    "focusHeading": "TEMEL MÜHENDİSLİK ALANLARI",
+    "focusSummary": "JAVA BACKEND · REST API · SİBER GÜVENLİK · AR-GE",
     "github": "GitHub",
     "linkedin": "LinkedIn",
     "downloadCV": "CV İndir",
@@ -37,6 +43,7 @@
   "about": {
     "sectionTag": "HAKKIMDA",
     "title": "MÜHENDİSİN HİKÂYESİ",
+    "subtitle": "Bilgisayar Mühendisliği · Kastamonu Üniversitesi",
     "roleBadge": "Java Backend & Yazılım Mühendisi",
     "p1": "Kastamonu Üniversitesi Bilgisayar Mühendisliği mezunuyum. Ana odağımı Java ve Spring Boot ile backend geliştirme, RESTful API tasarımı, ilişkisel veritabanı modelleme ve sürdürülebilir sistem mimarileri oluşturuyor.",
     "p2": "Kurumsal İş Akışı Motoru ve FinTech Mobil Uygulaması gibi projelerde karmaşık iş kurallarını JWT, rol bazlı yetkilendirme (RBAC) ve temiz katmanlı mimariyle güvenli yazılımlara dönüştürdüm.",
@@ -59,6 +66,9 @@
   "projects": {
     "sectionTag": "PROJELER",
     "title": "ÖNE ÇIKAN PROJELER",
+    "subtitle": "Backend Mimarisi, Mobil Sistemler ve Araştırma Projeleri",
+    "featuredLabel": "ÖNE ÇIKAN",
+    "detailVisualLabel": "MİMARİ GÖRÜNÜM",
     "viewDetails": "Detayları İncele",
     "viewGithub": "GitHub",
     "technologies": "Teknolojiler",
@@ -150,6 +160,7 @@
   "skills": {
     "sectionTag": "YETENEKLERİM",
     "title": "TEKNİK YETKİNLİKLER",
+    "subtitle": "Programlama Dilleri, Çatılar, Veritabanları ve Güvenlik Alanları",
     "categories": {
       "backend": "Backend Mühendisliği",
       "database": "Veritabanı",
@@ -164,8 +175,10 @@
   "experience": {
     "sectionTag": "KARİYER",
     "title": "EĞİTİM VE İŞ DENEYİMİ",
+    "subtitle": "Kronolojik Eğitim, Staj ve Siber Güvenlik Yolculuğu",
     "education": "Eğitim",
     "work": "Deneyim",
+    "security": "Siber Güvenlik",
     "items": {
       "university": {
         "period": "2022 — 2026",
@@ -181,6 +194,20 @@
         "description": "Bilgi İşlem Departmanı'nda kurumsal ağ sistemleri, donanım altyapısı, sunucu ortamları ve günlük BT operasyonları üzerine staj.",
         "type": "work"
       },
+      "sibervatan": {
+        "period": "2025",
+        "title": "Siber Güvenlik Bootcamp Katılımcısı",
+        "org": "Siber Vatan 2025",
+        "description": "Web sızma testleri, zararlı yazılım analizi, Siber Tehdit İstihbaratı (CTI) ve Blue Team alanlarında uygulamalı güvenlik çalışmaları.",
+        "type": "security"
+      },
+      "zayotem": {
+        "period": "TAKIM ÜYESİ",
+        "title": "Zararlı Yazılım Takımı Üyesi",
+        "org": "Zayotem",
+        "description": "Zararlı yazılım davranış analizi, tehdit inceleme çalışmaları ve savunma güvenliği farkındalığı üzerine takım çalışmaları.",
+        "type": "security"
+      },
       "btk": {
         "period": "2026",
         "title": "Full Stack Geliştirici Stajyeri",
@@ -194,6 +221,9 @@
   "research": {
     "sectionTag": "ARAŞTIRMA & GÜVENLİK",
     "title": "ARAŞTIRMA VE GÜVENLİK",
+    "subtitle": "Kuantum Sonrası Kriptografi, Derin Öğrenme ve Uygulamalı Güvenlik",
+    "graphLabel": "ARAŞTIRMA VE GÜVENLİK ALANLARI",
+    "activeFocusLabel": "SEÇİLİ ALAN",
     "areas": {
       "quantum": {
         "title": "Kuantum Kriptografi",
@@ -255,6 +285,11 @@
   "community": {
     "sectionTag": "TOPLULUK & TAKIMLAR",
     "title": "TOPLULUK, TAKIMLAR VE BAŞARILAR",
+    "subtitle": "Öğrenci Toplulukları, Mühendislik Takımları ve Yarışma Ödülü",
+    "teamBadge": "Kastamonu Üniversitesi Mühendislik Takımı",
+    "awardFooter": "Uygulamalı Mühendislik ve Problem Çözme Ödülü",
+    "certificatesSubtitle": "Tamamlanan Sertifikalar ve Teknik Eğitimler",
+    "issuerLabel": "VEREN KURUM",
     "items": {
       "gdg": {
         "title": "GDG On Campus Kastamonu",

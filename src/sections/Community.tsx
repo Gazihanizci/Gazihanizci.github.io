@@ -1,144 +1,116 @@
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
-import { Users, Award, Trophy, Plane, Car, Shield } from 'lucide-react';
-import SectionHeading from '../components/ui/SectionHeading';
+import { Trophy } from 'lucide-react';
+import SectionHeader from '../components/ui/SectionHeader';
+import TiltCard from '../components/ui/TiltCard';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 
-const communityItems = [
-  { key: 'gdg', icon: Users },
-  { key: 'cybersec', icon: Shield },
-  { key: 'sibervatan', icon: Trophy },
-  { key: 'zayotem', icon: Users },
-];
-
-const engineeringTeams = [
-  { key: 'andromeda', icon: Plane },
-  { key: 'serifebaci', icon: Car },
-];
-
-const certificates = ['cisco', 'sibervatan', 'hackviser', 'hackviser_ccf'];
+const communityItems = ['gdg', 'cybersec', 'sibervatan', 'zayotem'];
+const engineeringTeams = ['andromeda', 'serifebaci'];
 
 export default function Community() {
   const { t } = useTranslation();
   const reduced = useReducedMotion();
 
   return (
-    <section id="community" className="relative py-16 sm:py-24 lg:py-32">
-      <div className="section-container">
-        <SectionHeading tag={t('community.sectionTag')} title={t('community.title')} />
+    <section
+      id="community"
+      className="relative overflow-hidden border-t border-[#25292D]/80 bg-transparent py-20 sm:py-28 lg:py-36"
+    >
+      <div className="section-container relative z-10">
+        <SectionHeader
+          number="07"
+          tag={t('community.sectionTag')}
+          title={t('community.title')}
+          subtitle={t('community.subtitle')}
+        />
 
-        {/* Community & Leadership */}
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-          {communityItems.map((item, i) => {
-            const Icon = item.icon;
-            return (
-              <motion.div
-                key={item.key}
-                initial={reduced ? {} : { opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-50px' }}
-                transition={{ duration: 0.5, delay: i * 0.1 }}
-                className="group border border-white/5 p-6 transition-all hover:border-electric-cyan/25 hover:bg-white/[0.02]"
-              >
-                <Icon size={20} className="mb-4 text-electric-cyan transition-transform group-hover:scale-110" />
-                <h3 className="mb-2 font-heading text-sm font-semibold text-soft-white">
-                  {t(`community.items.${item.key}.title`)}
-                </h3>
-                <p className="text-xs leading-relaxed text-muted-gray">
-                  {t(`community.items.${item.key}.role`)}
-                </p>
-              </motion.div>
-            );
-          })}
-        </div>
-
-        {/* Engineering Teams & UDham Award */}
-        <motion.div
-          initial={reduced ? {} : { opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-50px' }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className="mt-16"
-        >
-          <h3 className="mb-8 text-center font-heading text-xl font-bold tracking-wide text-soft-white sm:text-2xl">
-            {t('community.teamsTitle')}
-          </h3>
-
-          <div className="grid gap-6 lg:grid-cols-3">
-            {engineeringTeams.map((team, i) => {
-              const Icon = team.icon;
-              return (
-                <motion.div
-                  key={team.key}
-                  initial={reduced ? {} : { opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.45, delay: i * 0.1 }}
-                  className="group border border-neon-violet/15 bg-neon-violet/[0.02] p-6 transition-all hover:border-neon-violet/35"
-                >
-                  <Icon size={22} className="mb-4 text-neon-violet transition-transform group-hover:scale-110" />
-                  <h4 className="mb-2 font-heading text-base font-semibold text-soft-white">
-                    {t(`community.teams.${team.key}.title`)}
-                  </h4>
-                  <p className="text-xs leading-relaxed text-muted-gray">
-                    {t(`community.teams.${team.key}.desc`)}
+        {/* Monumental Achievement Focal Wall: UDham Award + Engineering Teams */}
+        <div className="mb-12 grid gap-6 lg:grid-cols-12" style={{ perspective: '1400px' }}>
+          <motion.div
+            initial={reduced ? {} : { opacity: 0, y: 24, rotateY: -8 }}
+            whileInView={{ opacity: 1, y: 0, rotateY: 0 }}
+            viewport={{ once: true, margin: '-60px' }}
+            transition={{ duration: 0.55 }}
+            className="flex lg:col-span-5"
+          >
+            <TiltCard cursorMode="hover" maxTilt={5} scrollDepth={false}>
+              <div className="metal-sweep relative flex h-full w-full flex-col justify-between border border-[#FF641F]/60 bg-[#141619]/95 p-8">
+                <div>
+                  <div className="mb-6 flex items-center justify-between">
+                    <span className="border border-[#FF641F] bg-[#FF641F]/10 px-3 py-1 font-mono text-[10px] tracking-[0.2em] text-[#FF641F] uppercase">
+                      {t('community.udham.badge')}
+                    </span>
+                    <Trophy size={20} className="text-[#FF641F]" />
+                  </div>
+                  <h3 className="font-display text-3xl font-bold leading-tight text-[#F1F1EF] sm:text-4xl">
+                    {t('community.udham.title')}
+                  </h3>
+                  <p className="mt-4 font-body text-sm leading-relaxed text-[#D8DDE3]">
+                    {t('community.udham.desc')}
                   </p>
-                </motion.div>
-              );
-            })}
-
-            {/* Highlighted UDham Competition Award Card */}
-            <motion.div
-              initial={reduced ? {} : { opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.45, delay: 0.25 }}
-              className="relative overflow-hidden border border-electric-cyan/40 bg-gradient-to-br from-electric-cyan/10 via-deep-navy/70 to-neon-violet/10 p-6 shadow-[0_0_30px_rgba(0,229,255,0.12)]"
-            >
-              <div className="mb-3 flex items-center justify-between">
-                <Trophy size={24} className="text-electric-cyan" />
-                <span className="border border-electric-cyan/40 bg-electric-cyan/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-electric-cyan uppercase">
-                  {t('community.udham.badge')}
-                </span>
+                </div>
+                <div className="mt-8 border-t border-[#25292D] pt-4 font-mono text-xs tracking-[0.12em] text-[#C6CBD1]">
+                  {t('community.awardFooter')}
+                </div>
               </div>
-              <h4 className="mb-2 font-heading text-base font-bold text-soft-white">
-                {t('community.udham.title')}
-              </h4>
-              <p className="text-xs leading-relaxed text-muted-gray">
-                {t('community.udham.desc')}
-              </p>
-            </motion.div>
-          </div>
-        </motion.div>
+            </TiltCard>
+          </motion.div>
 
-        {/* Certificates */}
-        <motion.div
-          initial={reduced ? {} : { opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-50px' }}
-          transition={{ duration: 0.5, delay: 0.3 }}
-          className="mt-16"
-        >
-          <h3 className="mb-8 text-center font-heading text-lg font-semibold text-soft-white">
-            <Award size={16} className="mr-2 inline text-neon-violet" />
-            {t('community.certificates')}
-          </h3>
-          <div className="flex flex-wrap justify-center gap-4">
-            {certificates.map((cert, i) => (
+          <div className="grid gap-6 sm:grid-cols-2 lg:col-span-7">
+            {engineeringTeams.map((team, idx) => (
               <motion.div
-                key={cert}
-                initial={reduced ? {} : { opacity: 0, scale: 0.9 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: 0.4 + i * 0.1 }}
-                className="flex items-center gap-3 border border-neon-violet/10 bg-neon-violet/[0.03] px-5 py-3 transition-all hover:border-neon-violet/25"
+                key={team}
+                initial={reduced ? {} : { opacity: 0, y: 24, rotateX: 8 }}
+                whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
+                viewport={{ once: true, margin: '-60px' }}
+                transition={{ duration: 0.5, delay: idx * 0.08 }}
+                className="flex"
               >
-                <Award size={14} className="text-neon-violet" />
-                <span className="font-mono text-xs text-muted-gray">{t(`community.certs.${cert}`)}</span>
+                <TiltCard cursorMode="hover" maxTilt={5} scrollDepth={false}>
+                  <div className="metal-panel metal-sweep flex h-full w-full flex-col justify-between p-7 transition-colors hover:border-[#B8BDC3]/50">
+                    <div>
+                      <div className="mb-4 font-mono text-[11px] tracking-[0.14em] text-[#C6CBD1]">
+                        {t('community.teamBadge')}
+                      </div>
+                      <h3 className="font-display text-2xl font-semibold text-[#F1F1EF]">
+                        {t(`community.teams.${team}.title`)}
+                      </h3>
+                      <p className="mt-3 text-sm leading-relaxed text-[#D4D9DF]">
+                        {t(`community.teams.${team}.desc`)}
+                      </p>
+                    </div>
+                    <div className="mt-6 h-px w-12 bg-[#FF641F]/60" />
+                  </div>
+                </TiltCard>
               </motion.div>
             ))}
           </div>
-        </motion.div>
+        </div>
+
+        {/* Spatial Editorial List of Community & Leadership Roles */}
+        <div className="border-t border-[#25292D] bg-[#08090A]/80 px-5 backdrop-blur-md sm:px-8">
+          {communityItems.map((key, idx) => (
+            <motion.div
+              key={key}
+              initial={reduced ? {} : { opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-40px' }}
+              transition={{ duration: 0.4, delay: idx * 0.05 }}
+              className="group grid items-baseline gap-2 border-b border-[#25292D] py-5 transition-colors hover:border-[#FF641F]/50 sm:grid-cols-12 sm:gap-6 sm:py-6"
+            >
+              <span className="font-mono text-xs text-[#FF641F] sm:col-span-2">
+                0{idx + 1}
+              </span>
+              <h3 className="font-display text-lg font-semibold text-[#F1F1EF] sm:col-span-5 sm:text-xl">
+                {t(`community.items.${key}.title`)}
+              </h3>
+              <p className="font-body text-sm text-[#D8DDE3] sm:col-span-5 sm:text-right">
+                {t(`community.items.${key}.role`)}
+              </p>
+            </motion.div>
+          ))}
+        </div>
       </div>
     </section>
   );

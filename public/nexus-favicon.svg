@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="obsidianBase" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#141619"/>
+      <stop offset="100%" stop-color="#050505"/>
+    </linearGradient>
+    <linearGradient id="chromeFacet" x1="12" y1="12" x2="52" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F1F1EF"/>
+      <stop offset="55%" stop-color="#B8BDC3"/>
+      <stop offset="100%" stop-color="#686D73"/>
+    </linearGradient>
+    <linearGradient id="orangeEnergy" x1="38" y1="12" x2="48" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF641F"/>
+      <stop offset="100%" stop-color="#C84412"/>
+    </linearGradient>
+  </defs>
+  <!-- Chamfered Obsidian Base -->
+  <polygon points="14,3 50,3 61,14 61,50 50,61 14,61 3,50 3,14" fill="url(#obsidianBase)" stroke="#363B43" stroke-width="2.5"/>
+  <!-- Outer Corner Parametric Accent -->
+  <path d="M16 9 H48 L55 16" stroke="#686D73" stroke-width="1.5" stroke-opacity="0.7"/>
+  <path d="M48 55 H16 L9 48" stroke="#FF641F" stroke-width="1.8"/>
+  <!-- Geometric Architectural G -->
+  <path d="M35 17 H20 L14 23 V41 L20 47 H35 V32 H25.5" stroke="url(#chromeFacet)" stroke-width="4.5" stroke-linecap="square" stroke-linejoin="miter"/>
+  <!-- Geometric Pillar I + Orange Signal Anchor -->
+  <path d="M46 25 V47" stroke="url(#chromeFacet)" stroke-width="4.5" stroke-linecap="square"/>
+  <polygon points="46,13 50.5,17.5 46,22 41.5,17.5" fill="url(#orangeEnergy)"/>
+</svg>

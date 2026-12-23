@@ -1,7 +1,6 @@
+import { lazy, Suspense } from 'react';
 import Navigation from './components/Navigation';
 import ScrollProgress from './components/ui/ScrollProgress';
-import ParticleField from './components/ui/ParticleField';
-import AmbientBackdrop from './components/ui/AmbientBackdrop';
 import CustomCursor from './components/ui/CustomCursor';
 import PageIntro from './components/ui/PageIntro';
 import Hero from './sections/Hero';
@@ -11,15 +10,22 @@ import Skills from './sections/Skills';
 import Experience from './sections/Experience';
 import Research from './sections/Research';
 import Community from './sections/Community';
+import Certificates from './sections/Certificates';
 import Contact from './sections/Contact';
-import Footer from './components/Footer';
+import { useScrollChoreography } from './hooks/useScrollChoreography';
+
+const ComputationalStage = lazy(() => import('./components/3d/ComputationalStage'));
 
 export default function App() {
+  useScrollChoreography();
+
   return (
-    <div className="relative min-h-screen bg-void-black">
+    <div className="relative min-h-screen bg-[#050505] text-[#F1F1EF]">
+      <div className="film-grain pointer-events-none fixed inset-0 z-[90]" aria-hidden="true" />
       <PageIntro />
-      <AmbientBackdrop />
-      <ParticleField />
+      <Suspense fallback={null}>
+        <ComputationalStage />
+      </Suspense>
       <CustomCursor />
       <ScrollProgress />
       <Navigation />
@@ -31,9 +37,9 @@ export default function App() {
         <Experience />
         <Research />
         <Community />
+        <Certificates />
         <Contact />
       </main>
-      <Footer />
     </div>
   );
 }

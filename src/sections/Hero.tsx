@@ -1,188 +1,155 @@
-import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
-import { Download, ChevronDown } from 'lucide-react';
+import { ArrowDownRight, Download } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from '../components/ui/BrandIcons';
-import GridBackground from '../components/ui/GridBackground';
-import CharReveal from '../components/ui/CharReveal';
 import MagneticButton from '../components/ui/MagneticButton';
+import CharReveal from '../components/ui/CharReveal';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 
 export default function Hero() {
   const { t, i18n } = useTranslation();
   const reduced = useReducedMotion();
-  const [terminalLines, setTerminalLines] = useState<string[]>([]);
+  const isTr = i18n.language === 'tr';
+  const cvPath = isTr ? './cv/gazihan-izci-cv-tr.pdf' : './cv/gazihan-izci-cv-en.pdf';
+  const cvDownloadName = isTr ? 'Gazihan_Izci_CV_TR.pdf' : 'Gazihan_Izci_CV_EN.pdf';
 
-  const cvPath = i18n.language === 'tr' ? '/cv/gazihan-izci-cv-tr.pdf' : '/cv/gazihan-izci-cv-en.pdf';
-
-  useEffect(() => {
-    const focusItemsRaw = t('hero.terminal.focusItems', { returnObjects: true });
-    const focusItems = Array.isArray(focusItemsRaw) ? (focusItemsRaw as string[]) : [];
-    const allLines = [
-      t('hero.terminal.whoami'),
-      t('hero.terminal.whoamiResult1'),
-      t('hero.terminal.whoamiResult2'),
-      '',
-      t('hero.terminal.focus'),
-      ...focusItems,
-    ];
-
-    if (reduced) {
-      setTerminalLines(allLines);
-      return;
-    }
-
-    setTerminalLines([]);
-    let i = 0;
-    const interval = setInterval(() => {
-      if (i < allLines.length) {
-        const nextLine = allLines[i];
-        i++;
-        setTerminalLines((prev) => [...prev, nextLine]);
-      } else {
-        clearInterval(interval);
-      }
-    }, 400);
-
-    return () => clearInterval(interval);
-  }, [t, reduced, i18n.language]);
-
-  const containerVariants = {
-    hidden: {},
-    visible: {
-      transition: { staggerChildren: 0.15, delayChildren: 0.5 },
-    },
-  };
-
-  const itemVariants = {
-    hidden: reduced ? {} : { opacity: 0, y: 40 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.25, 0.46, 0.45, 0.94] as const } },
-  };
+  const reveal = (delay: number) =>
+    reduced
+      ? {}
+      : {
+          initial: { opacity: 0, y: 18 },
+          animate: { opacity: 1, y: 0 },
+          transition: { duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] as const },
+        };
 
   return (
-    <section id="hero" className="relative flex min-h-[100dvh] items-center overflow-hidden">
-      <GridBackground />
+    <section
+      id="hero"
+      className="relative flex min-h-[100dvh] flex-col justify-between overflow-hidden bg-transparent pt-24 pb-10 sm:pt-28 sm:pb-12"
+    >
+      {/* Left Protective Gradient Scrim for Razor-Sharp Typography over Bright 3D Chrome */}
+      <div
+        className="pointer-events-none absolute inset-y-0 left-0 z-[1] w-full bg-gradient-to-r from-[#050505]/92 via-[#050505]/65 to-transparent lg:w-3/4"
+        aria-hidden="true"
+      />
+      {/* Subtle Computational Construction Grid */}
+      <div className="computational-grid pointer-events-none absolute inset-0 z-[1] opacity-40" aria-hidden="true" />
 
-      <div className="pointer-events-none absolute top-1/4 -left-32 h-96 w-96 rounded-full bg-electric-cyan/5 blur-[128px]" />
-      <div className="pointer-events-none absolute bottom-1/4 -right-32 h-96 w-96 rounded-full bg-neon-violet/5 blur-[128px]" />
+      {/* Top Construction Coordinate Bar */}
+      <div className="section-container relative z-10 flex w-full items-center justify-between border-b border-[#25292D] pb-4">
+        <div className="flex items-center gap-2.5">
+          <span className="h-1.5 w-1.5 bg-[#FF641F]" />
+          <span className="font-mono text-[11px] tracking-[0.2em] text-[#DDE2E7] uppercase">
+            {t('hero.eyebrow')}
+          </span>
+        </div>
+        <span className="hidden font-mono text-[11px] tracking-[0.18em] text-[#9BA2AA] uppercase sm:inline">
+          {t('hero.locationLabel')}
+        </span>
+      </div>
 
-      <div className="section-container relative z-10 w-full pb-20 pt-28 sm:py-32">
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-          className="grid gap-12 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-20"
-        >
-          <div>
-            <motion.div
-              variants={itemVariants}
-              className="mb-5 inline-flex items-center gap-2 border border-electric-cyan/30 bg-electric-cyan/10 px-4 py-1.5 font-mono text-xs font-semibold tracking-[0.25em] text-electric-cyan shadow-[0_0_20px_rgba(0,229,255,0.15)]"
-            >
-              <span className="h-2 w-2 animate-pulse rounded-full bg-electric-cyan" />
-              {t('hero.badge')}
+      {/* Main Asymmetric Exhibition Stage */}
+      <div className="section-container relative z-10 my-auto py-12 lg:py-16">
+        <div className="grid items-end gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <motion.div {...reveal(0.1)} className="mb-5 flex items-center gap-3">
+              <span className="h-px w-8 bg-[#FF641F]" />
+              <span className="font-mono text-[11px] tracking-[0.2em] text-[#B8BDC3] uppercase">
+                {t('hero.title')} · {t('hero.subtitle')}
+              </span>
             </motion.div>
 
-            <motion.h1
-              variants={itemVariants}
-              className="font-heading text-5xl font-bold leading-[0.94] tracking-tight text-soft-white sm:text-7xl md:text-8xl lg:text-9xl"
-            >
-              <CharReveal text={t('hero.firstName')} delay={0.3} className="block drop-shadow-[0_0_25px_rgba(255,255,255,0.08)]" />
-              <CharReveal text={t('hero.lastName')} delay={0.6} className="block text-gradient-cyan drop-shadow-[0_0_30px_rgba(0,229,255,0.2)]" />
-            </motion.h1>
-
-            <motion.div variants={itemVariants} className="mt-5 flex items-center gap-3 sm:mt-6">
-              <div className="h-0.5 w-8 shrink-0 bg-gradient-to-r from-electric-cyan to-neon-violet sm:w-10" />
-              <p className="font-heading text-base font-semibold tracking-wide text-soft-white sm:text-lg md:text-2xl">
-                {t('hero.title')} <span className="text-electric-cyan">·</span>{' '}
-                <span className="text-muted-gray">{t('hero.subtitle')}</span>
-              </p>
-            </motion.div>
+            <h1 className="font-display text-[clamp(3.2rem,8.5vw,7.5rem)] font-bold leading-[0.88] tracking-[-0.03em] text-[#F1F1EF]">
+              <CharReveal text={t('hero.firstName')} delay={0.15} className="block" />
+              <CharReveal
+                text={t('hero.lastName')}
+                delay={0.42}
+                className="block text-metallic sm:pl-10 lg:pl-16"
+              />
+            </h1>
 
             <motion.p
-              variants={itemVariants}
-              className="mt-5 max-w-xl text-sm font-medium leading-relaxed text-muted-gray sm:mt-6 sm:text-base md:text-lg"
+              {...reveal(0.45)}
+              className="mt-7 max-w-xl font-body text-base leading-relaxed text-[#D8DDE3] sm:text-lg [text-shadow:0_2px_14px_rgba(5,5,5,0.95)]"
             >
               {t('hero.description')}
             </motion.p>
 
-            <motion.div variants={itemVariants} className="mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:flex-wrap sm:gap-4">
+            {/* Primary & Secondary Actions */}
+            <motion.div {...reveal(0.58)} className="mt-9 flex flex-wrap items-center gap-3.5">
+              <MagneticButton>
+                <button
+                  onClick={() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })}
+                  className="metal-sweep group inline-flex items-center gap-3 border border-[#FF641F] bg-[#FF641F]/10 px-6 py-3.5 font-mono text-xs font-medium tracking-[0.18em] text-[#F1F1EF] uppercase transition-all duration-300 hover:bg-[#FF641F] hover:text-[#050505]"
+                >
+                  <span className="h-1.5 w-1.5 bg-[#FF641F] transition-colors group-hover:bg-[#050505]" />
+                  {t('hero.explore')}
+                </button>
+              </MagneticButton>
+
+              <MagneticButton>
+                <a
+                  href={cvPath}
+                  download={cvDownloadName}
+                  className="metal-sweep inline-flex items-center gap-2.5 border border-[#25292D] bg-[#141619]/90 px-5 py-3.5 font-mono text-xs tracking-[0.16em] text-[#F1F1EF] uppercase transition-colors duration-300 hover:border-[#B8BDC3]"
+                >
+                  <Download size={14} className="text-[#FF641F]" />
+                  {t('hero.downloadCV')}
+                </a>
+              </MagneticButton>
+
               <MagneticButton>
                 <a
                   href="https://github.com/Gazihanizci"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-center justify-center gap-2 border border-electric-cyan/30 bg-electric-cyan/5 px-5 py-3 font-mono text-sm text-electric-cyan backdrop-blur-sm transition-all hover:border-electric-cyan/60 hover:bg-electric-cyan/10 sm:px-6"
+                  className="inline-flex items-center gap-2 border border-[#25292D] bg-[#08090A]/80 px-4 py-3.5 font-mono text-xs tracking-[0.14em] text-[#B8BDC3] uppercase transition-colors duration-300 hover:border-[#B8BDC3] hover:text-[#F1F1EF]"
                 >
-                  <GithubIcon size={16} />
+                  <GithubIcon size={14} />
                   {t('hero.github')}
                 </a>
               </MagneticButton>
+
               <MagneticButton>
                 <a
                   href="https://linkedin.com/in/gazihanizci/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-center justify-center gap-2 border border-neon-violet/30 bg-neon-violet/5 px-5 py-3 font-mono text-sm text-neon-violet backdrop-blur-sm transition-all hover:border-neon-violet/60 hover:bg-neon-violet/10 sm:px-6"
+                  className="inline-flex items-center gap-2 border border-[#25292D] bg-[#08090A]/80 px-4 py-3.5 font-mono text-xs tracking-[0.14em] text-[#B8BDC3] uppercase transition-colors duration-300 hover:border-[#B8BDC3] hover:text-[#F1F1EF]"
                 >
-                  <LinkedinIcon size={16} />
+                  <LinkedinIcon size={14} />
                   {t('hero.linkedin')}
-                </a>
-              </MagneticButton>
-              <MagneticButton>
-                <a
-                  href={cvPath}
-                  download={i18n.language === 'tr' ? 'Gazihan_Izci_CV_TR.pdf' : 'Gazihan_Izci_CV_EN.pdf'}
-                  className="group flex items-center justify-center gap-2 border border-white/10 px-5 py-3 font-mono text-sm text-muted-gray backdrop-blur-sm transition-all hover:border-white/20 hover:text-soft-white sm:px-6"
-                >
-                  <Download size={16} />
-                  {t('hero.downloadCV')}
                 </a>
               </MagneticButton>
             </motion.div>
           </div>
 
+          {/* Right Column: Engineering Disciplines Marker */}
           <motion.div
-            variants={itemVariants}
-            className="hidden w-80 border border-white/10 bg-void-black/80 backdrop-blur-md lg:block xl:w-96"
+            {...reveal(0.65)}
+            className="hidden lg:col-span-5 lg:flex lg:flex-col lg:items-end lg:justify-end"
           >
-            <div className="flex items-center gap-2 border-b border-white/5 px-4 py-3">
-              <div className="h-2.5 w-2.5 rounded-full bg-red-500/60" />
-              <div className="h-2.5 w-2.5 rounded-full bg-yellow-500/60" />
-              <div className="h-2.5 w-2.5 rounded-full bg-green-500/60" />
-              <span className="ml-2 font-mono text-[10px] text-muted-gray">gazihan@dev:~</span>
-            </div>
-            <div className="p-4 font-mono text-xs leading-relaxed">
-              {terminalLines.map((line, i) => (
-                <div
-                  key={i}
-                  className={`${
-                    line?.startsWith('$') ? 'text-electric-cyan' : line === '' ? 'h-3' : 'text-muted-gray'
-                  }`}
-                >
-                  {line}
-                </div>
-              ))}
-              <span className="mt-1 inline-block h-3 w-1.5 animate-pulse bg-electric-cyan/60" />
+            <div className="w-80 border-t border-[#363B43] bg-[#050505]/70 px-4 pt-4 pb-3 text-right font-mono text-[11px] leading-relaxed text-[#C6CBD1] backdrop-blur-sm">
+              <div className="text-[#F1F1EF]">{t('hero.focusHeading')}</div>
+              <div className="mt-1 text-[#FF641F]">{t('hero.focusSummary')}</div>
             </div>
           </motion.div>
-        </motion.div>
+        </div>
+      </div>
 
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 2.5 }}
-          className="absolute bottom-8 left-1/2 -translate-x-1/2"
+      {/* Bottom Exhibition Cue */}
+      <div className="section-container relative z-10 flex w-full items-center justify-between border-t border-[#25292D] pt-4">
+        <button
+          onClick={() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })}
+          className="group inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.22em] text-[#B8BDC3] uppercase transition-colors hover:text-[#F1F1EF]"
         >
-          <button
-            onClick={() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })}
-            className="flex flex-col items-center gap-2 text-muted-gray transition-colors hover:text-electric-cyan"
-          >
-            <span className="font-mono text-[10px] tracking-widest">{t('hero.scrollDown')}</span>
-            <ChevronDown size={16} className="animate-bounce" />
-          </button>
-        </motion.div>
+          {t('hero.scrollDown')}
+          <ArrowDownRight size={13} className="text-[#FF641F] transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
+        </button>
+        <span className="font-mono text-[10px] tracking-[0.2em] text-[#777F89]">
+          41.3767° N · 33.7765° E
+        </span>
       </div>
     </section>
   );
 }
-

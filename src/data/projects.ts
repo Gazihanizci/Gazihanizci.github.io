@@ -19,7 +19,7 @@ export const projects: Project[] = [
     descriptionKey: 'projects.items.fintech.description',
     featuresKey: 'projects.items.fintech.features',
     technologies: ['Spring Boot', 'React Native', 'JWT'],
-    image: '/images/projects/fintech.svg',
+    image: './images/projects/fintech.svg',
   },
   {
     id: 'workflow',
@@ -28,7 +28,7 @@ export const projects: Project[] = [
     descriptionKey: 'projects.items.workflow.description',
     featuresKey: 'projects.items.workflow.features',
     technologies: ['Java', 'Spring Boot', 'React', 'React Native'],
-    image: '/images/projects/workflow.svg',
+    image: './images/projects/workflow.svg',
   },
   {
     id: 'cybersecurity',
@@ -37,7 +37,7 @@ export const projects: Project[] = [
     descriptionKey: 'projects.items.cybersecurity.description',
     featuresKey: 'projects.items.cybersecurity.features',
     technologies: ['Flutter', 'Firebase'],
-    image: '/images/projects/cybersecurity.svg',
+    image: './images/projects/cybersecurity.svg',
   },
   {
     id: 'quantum',
@@ -46,7 +46,7 @@ export const projects: Project[] = [
     descriptionKey: 'projects.items.quantum.description',
     featuresKey: 'projects.items.quantum.features',
     technologies: ['Python', 'CRYSTALS-Kyber', '1D-CNN'],
-    image: '/images/projects/quantum.svg',
+    image: './images/projects/quantum.svg',
   },
   {
     id: 'procurement',
@@ -55,7 +55,7 @@ export const projects: Project[] = [
     descriptionKey: 'projects.items.procurement.description',
     featuresKey: 'projects.items.procurement.features',
     technologies: ['React', 'REST API'],
-    image: '/images/projects/procurement.svg',
+    image: './images/projects/procurement.svg',
     noteKey: 'projects.items.procurement.note',
   },
   {
@@ -65,7 +65,7 @@ export const projects: Project[] = [
     descriptionKey: 'projects.items.tfdb.description',
     featuresKey: 'projects.items.tfdb.features',
     technologies: ['Python', 'Web Scraping', 'Data Processing'],
-    image: '/images/projects/tfdb.svg',
+    image: './images/projects/tfdb.svg',
     noteKey: 'projects.items.tfdb.note',
   },
 ];

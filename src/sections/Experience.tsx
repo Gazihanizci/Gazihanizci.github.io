@@ -1,101 +1,160 @@
+import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { motion } from 'framer-motion';
-import { GraduationCap, Briefcase } from 'lucide-react';
-import SectionHeading from '../components/ui/SectionHeading';
+import { motion, useScroll } from 'framer-motion';
+import SectionHeader from '../components/ui/SectionHeader';
+import TiltCard from '../components/ui/TiltCard';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 
-const timelineItems = [
-  { key: 'university', type: 'education' },
-  { key: 'sanko', type: 'work' },
-  { key: 'btk', type: 'work' },
+const entries = [
+  { key: 'university', shortYear: '2022–26', kindKey: 'experience.education' },
+  { key: 'sanko', shortYear: '2024', kindKey: 'experience.work' },
+  { key: 'sibervatan', shortYear: '2025', kindKey: 'experience.security' },
+  { key: 'zayotem', shortYear: 'ZAYOTEM', kindKey: 'experience.security' },
+  { key: 'btk', shortYear: '2026', kindKey: 'experience.work' },
 ];
 
 export default function Experience() {
   const { t } = useTranslation();
   const reduced = useReducedMotion();
+  const timelineRef = useRef<HTMLDivElement>(null);
+  const [activeKey, setActiveKey] = useState<string>('btk');
+
+  const { scrollYProgress } = useScroll({
+    target: timelineRef,
+    offset: ['start 75%', 'end 65%'],
+  });
 
   return (
-    <section id="experience" className="relative py-16 sm:py-24 lg:py-32">
-      <div className="section-container">
-        <SectionHeading tag={t('experience.sectionTag')} title={t('experience.title')} />
+    <section
+      id="experience"
+      className="relative overflow-hidden border-t border-[#25292D]/80 bg-transparent py-20 sm:py-28 lg:py-36"
+    >
+      <div className="section-container relative z-10">
+        <SectionHeader
+          number="05"
+          tag={t('experience.sectionTag')}
+          title={t('experience.title')}
+          subtitle={t('experience.subtitle')}
+        />
 
-        <div className="relative mx-auto max-w-3xl">
-          <div className="absolute bottom-0 left-3.5 top-0 w-px bg-gradient-to-b from-electric-cyan/20 via-neon-violet/20 to-transparent sm:left-6 md:left-1/2 md:-translate-x-px" />
+        <div
+          ref={timelineRef}
+          style={{ perspective: '1600px' }}
+          className="relative mx-auto max-w-5xl pl-7 sm:pl-12"
+        >
+          {/* Metallic Vertical Spine + Illuminated Orange Energy Beam */}
+          <div className="absolute bottom-0 left-1 top-0 w-px bg-[#25292D]" />
+          <motion.div
+            style={reduced ? undefined : { scaleY: scrollYProgress }}
+            className="absolute bottom-0 left-1 top-0 w-[2px] origin-top bg-gradient-to-b from-[#FF641F] via-[#F1F1EF] to-[#C84412] shadow-[0_0_14px_rgba(255,100,31,0.55)]"
+          />
 
-          {timelineItems.map((item, i) => {
-            const isEdu = item.type === 'education';
-            const isLeft = i % 2 === 0;
+          <div className="space-y-10" style={{ transformStyle: 'preserve-3d' }}>
+            {entries.map((entry, i) => {
+              const isActive = activeKey === entry.key;
+              const sideOffset = i % 2 === 0 ? -1 : 1;
 
-            return (
-              <motion.div
-                key={item.key}
-                initial={reduced ? {} : { opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-100px' }}
-                transition={{ duration: 0.5, delay: i * 0.15 }}
-                className={`relative mb-8 pl-11 sm:mb-12 sm:pl-16 md:w-1/2 md:pl-0 ${
-                  isLeft ? 'md:pr-12' : 'md:ml-auto md:pl-12'
-                }`}
-              >
-                <div
-                  className={`absolute left-1.5 top-2 flex h-5 w-5 items-center justify-center sm:left-4 md:left-auto ${
-                    isLeft ? 'md:-right-2.5' : 'md:-left-2.5'
-                  }`}
+              return (
+                <motion.div
+                  key={entry.key}
+                  initial={
+                    reduced
+                      ? {}
+                      : {
+                          opacity: 0,
+                          x: sideOffset * 42,
+                          y: 24,
+                          rotateY: sideOffset * 14,
+                          rotateX: 8,
+                          scale: 0.92,
+                        }
+                  }
+                  whileInView={{
+                    opacity: 1,
+                    x: 0,
+                    y: 0,
+                    rotateY: 0,
+                    rotateX: 0,
+                    scale: 1,
+                  }}
+                  onViewportEnter={() => setActiveKey(entry.key)}
+                  viewport={{ once: true, margin: '-60px' }}
+                  transition={{ duration: 0.62, delay: i * 0.06, ease: [0.22, 1, 0.36, 1] }}
+                  style={{ transformStyle: 'preserve-3d' }}
+                  className="relative"
                 >
-                  <div
-                    className={`h-3 w-3 border-2 ${
-                      isEdu ? 'border-neon-violet bg-neon-violet/20' : 'border-electric-cyan bg-electric-cyan/20'
+                  {/* 3D Energy Node Connector on the Spine */}
+                  <span
+                    className={`absolute -left-[31px] top-9 flex h-3.5 w-3.5 items-center justify-center border transition-all duration-300 sm:-left-[51px] ${
+                      isActive
+                        ? 'scale-125 border-[#FF641F] bg-[#FF641F] shadow-[0_0_16px_rgba(255,100,31,0.75)]'
+                        : 'border-[#FF641F] bg-[#050505]'
                     }`}
-                  />
-                </div>
+                    aria-hidden="true"
+                  >
+                    <span className="h-1 w-1 bg-[#050505]" />
+                  </span>
 
-                <div
-                  className={`border p-6 transition-all hover:bg-white/[0.02] ${
-                    isEdu
-                      ? 'border-neon-violet/10 hover:border-neon-violet/25'
-                      : 'border-electric-cyan/10 hover:border-electric-cyan/25'
-                  }`}
-                >
-                  <div className="mb-3 flex items-center gap-2">
-                    {isEdu ? (
-                      <GraduationCap size={14} className="text-neon-violet" />
-                    ) : (
-                      <Briefcase size={14} className="text-electric-cyan" />
-                    )}
-                    <span
-                      className={`font-mono text-[10px] tracking-wider ${
-                        isEdu ? 'text-neon-violet' : 'text-electric-cyan'
+                  {/* Horizontal Beam Connecting Spine to Record */}
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -left-[17px] top-[42px] h-px w-4 bg-gradient-to-r from-[#FF641F] to-transparent sm:-left-[37px] sm:w-9"
+                  />
+
+                  <TiltCard cursorMode="hover" maxTilt={4} scrollDepth={false}>
+                    <div
+                      onMouseEnter={() => setActiveKey(entry.key)}
+                      className={`metal-panel metal-sweep group grid w-full gap-4 p-6 transition-all duration-300 sm:grid-cols-12 sm:items-center sm:p-8 ${
+                        isActive
+                          ? 'border-[#FF641F]/65 shadow-[0_22px_54px_-18px_rgba(255,100,31,0.22)]'
+                          : 'hover:border-[#FF641F]/50'
                       }`}
                     >
-                      {t(`experience.items.${item.key}.period`)}
-                    </span>
-                  </div>
+                      {/* Oversized Spatial Year / Period Typography */}
+                      <div className="sm:col-span-4">
+                        <div className="font-mono text-xs tracking-[0.18em] text-[#FF641F] uppercase">
+                          {t(entry.kindKey)} · {t(`experience.items.${entry.key}.period`)}
+                        </div>
+                        <div
+                          className={`mt-1 font-display text-3xl font-bold tracking-tight transition-colors duration-300 sm:text-5xl ${
+                            isActive
+                              ? 'text-[#B8BDC3]'
+                              : 'text-[#25292D] group-hover:text-[#686D73]'
+                          }`}
+                        >
+                          {entry.shortYear}
+                        </div>
+                      </div>
 
-                  <h3 className="mb-1 font-heading text-base font-semibold text-soft-white">
-                    {t(`experience.items.${item.key}.title`)}
-                  </h3>
-                  <p className="mb-2 text-sm text-muted-gray">
-                    {t(`experience.items.${item.key}.org`)}
-                  </p>
+                      {/* Role & Organization Record */}
+                      <div className="sm:col-span-8">
+                        <h3 className="font-display text-xl font-semibold text-[#F1F1EF] sm:text-2xl">
+                          {t(`experience.items.${entry.key}.title`)}
+                        </h3>
+                        <div className="mt-1 font-mono text-xs tracking-[0.12em] text-[#B8BDC3]">
+                          {t(`experience.items.${entry.key}.org`)}
+                        </div>
 
-                  {t(`experience.items.${item.key}.department`, '') && (
-                    <p className="mb-2 text-xs text-muted-gray/70">
-                      {t(`experience.items.${item.key}.department`)}
-                    </p>
-                  )}
+                        {t(`experience.items.${entry.key}.department`, '') && (
+                          <div className="mt-1 font-mono text-[11px] text-[#FF641F]">
+                            {t(`experience.items.${entry.key}.department`)}
+                          </div>
+                        )}
 
-                  {t(`experience.items.${item.key}.description`, '') && (
-                    <p className="text-xs text-muted-gray/70">
-                      {t(`experience.items.${item.key}.description`)}
-                    </p>
-                  )}
-                </div>
-              </motion.div>
-            );
-          })}
+                        {t(`experience.items.${entry.key}.description`, '') && (
+                          <p className="mt-3 max-w-[62ch] font-body text-sm leading-relaxed text-[#D4D9DF]">
+                            {t(`experience.items.${entry.key}.description`)}
+                          </p>
+                        )}
+                      </div>
+                    </div>
+                  </TiltCard>
+                </motion.div>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>
   );
 }
-

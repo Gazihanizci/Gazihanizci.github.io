@@ -60,6 +60,7 @@ export const skillCategories: SkillCategory[] = [
     skills: [
       { name: 'React Native' },
       { name: 'Flutter' },
+      { name: 'Firebase' },
     ],
   },
   {

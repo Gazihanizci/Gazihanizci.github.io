@@ -4,9 +4,10 @@
     "about": "About",
     "projects": "Projects",
     "skills": "Skills",
-    "experience": "Journey",
+    "experience": "Experience",
     "research": "Research",
     "community": "Community",
+    "certificates": "Certificates",
     "contact": "Contact"
   },
   "hero": {
@@ -14,8 +15,13 @@
     "firstName": "GAZİHAN",
     "lastName": "İZCİ",
     "title": "Java Backend Developer",
-    "subtitle": "Software Engineer",
+    "subtitle": "Software Architecture · Cybersecurity",
     "description": "Architecting scalable Java & Spring Boot backends, secure RESTful APIs, and enterprise workflow systems backed by hands-on cybersecurity and R&D experience.",
+    "explore": "GET TO KNOW ME",
+    "eyebrow": "COMPUTER ENGINEERING · JAVA BACKEND ARCHITECTURE",
+    "locationLabel": "SOFTWARE ENGINEERING & SECURITY",
+    "focusHeading": "CORE ENGINEERING DISCIPLINES",
+    "focusSummary": "JAVA BACKEND · REST APIS · CYBERSECURITY · R&D",
     "github": "GitHub",
     "linkedin": "LinkedIn",
     "downloadCV": "Download CV",
@@ -37,6 +43,7 @@
   "about": {
     "sectionTag": "ABOUT",
     "title": "ABOUT THE ENGINEER",
+    "subtitle": "Computer Engineering · Kastamonu University",
     "roleBadge": "Java Backend & Software Engineer",
     "p1": "I am a Computer Engineering graduate from Kastamonu University focused on Java and Spring Boot backend development, RESTful API design, relational database modeling, and maintainable system architecture.",
     "p2": "Across projects such as an enterprise Workflow Engine and a FinTech mobile application, I have turned complex business rules into structured, secure software using JWT authentication and role-based access control (RBAC).",
@@ -59,6 +66,9 @@
   "projects": {
     "sectionTag": "WORK",
     "title": "FEATURED PROJECTS",
+    "subtitle": "Backend Architecture, Mobile Systems & Research Projects",
+    "featuredLabel": "FLAGSHIP",
+    "detailVisualLabel": "ARCHITECTURE VIEW",
     "viewDetails": "View Details",
     "viewGithub": "GitHub",
     "technologies": "Technologies",
@@ -150,6 +160,7 @@
   "skills": {
     "sectionTag": "SKILLS",
     "title": "TECHNICAL ARSENAL",
+    "subtitle": "Languages, Frameworks, Databases & Security Capabilities",
     "categories": {
       "backend": "Backend Engineering",
       "database": "Database",
@@ -164,8 +175,10 @@
   "experience": {
     "sectionTag": "JOURNEY",
     "title": "EDUCATION & EXPERIENCE",
+    "subtitle": "Chronological Education, Internships & Security Journey",
     "education": "Education",
     "work": "Experience",
+    "security": "Cybersecurity",
     "items": {
       "university": {
         "period": "2022 — 2026",
@@ -181,6 +194,20 @@
         "description": "Summer internship in the IT Department covering enterprise network systems, hardware infrastructure, server environments, and daily IT operations.",
         "type": "work"
       },
+      "sibervatan": {
+        "period": "2025",
+        "title": "Cybersecurity Bootcamp Participant",
+        "org": "Siber Vatan 2025",
+        "description": "Applied training across Web Application Penetration Testing, Malware Analysis, Cyber Threat Intelligence (CTI), and Blue Team defense.",
+        "type": "security"
+      },
+      "zayotem": {
+        "period": "TEAM MEMBER",
+        "title": "Malware Analysis Team Member",
+        "org": "Zayotem",
+        "description": "Contributing to malware behavior analysis, threat investigation, and defensive security awareness as a team member.",
+        "type": "security"
+      },
       "btk": {
         "period": "2026",
         "title": "Full Stack Developer Intern",
@@ -194,6 +221,9 @@
   "research": {
     "sectionTag": "RESEARCH & SECURITY",
     "title": "RESEARCH & SECURITY",
+    "subtitle": "Post-Quantum Cryptography, Deep Learning & Applied Security",
+    "graphLabel": "RESEARCH & SECURITY DOMAINS",
+    "activeFocusLabel": "SELECTED DOMAIN",
     "areas": {
       "quantum": {
         "title": "Quantum Cryptography",
@@ -255,6 +285,11 @@
   "community": {
     "sectionTag": "COMMUNITY & TEAMS",
     "title": "COMMUNITY, TEAMS & AWARDS",
+    "subtitle": "Student Communities, Engineering Teams & Competition Award",
+    "teamBadge": "Kastamonu University Engineering Team",
+    "awardFooter": "Engineering Problem Solving Recognition",
+    "certificatesSubtitle": "Verified Certifications & Technical Training",
+    "issuerLabel": "ISSUING ORGANIZATION",
     "items": {
       "gdg": {
         "title": "GDG On Campus Kastamonu",
